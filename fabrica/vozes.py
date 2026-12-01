@@ -172,7 +172,7 @@ def fala(texto, voz, personagem, out, tentativas=4, nota_min=0.9):
         _salva_wav(pcm, out)
         ouvido, idioma, prob = _transcreve(out)
         nota, faltando = confere(texto, ouvido)
-        if idioma != "pt":
+        if idioma != "pt" and len(pcm) / 2 / RATE > 2.0:  # em fala de 1 s a detecção de idioma erra
             nota = 0.0
         res = {"texto": texto, "ouvido": ouvido.strip(), "nota": nota, "faltando": faltando,
                "idioma": idioma, "prob_idioma": prob, "tentativa": n + 1, "modelo": modelo, "dur": round(len(pcm) / 2 / RATE, 2)}
