@@ -109,6 +109,34 @@ CRESCI = {
                    "company, no people", "16:9"),
 }
 
+CRESCI_PROPS = {k: (f"{v}, {FUNDO}", "1:1") for k, v in {
+    "prop_cartao": "A single generic blue credit card with a gold chip, slightly tilted, no brand, no numbers",
+    "prop_envelope": "A single opened paper envelope with a credit card peeking out",
+    "prop_fone": "A single pair of modern over-ear headphones, black",
+    "prop_jaqueta": "A single stylish puffer jacket, dark green",
+    "prop_rodizio": "A wooden board with grilled Brazilian barbecue meat skewers (rodizio style)",
+    "prop_controle": "A single modern video game controller, white",
+    "prop_tesoura": "A single pair of scissors with orange handles, open",
+    "prop_celular": "A single modern smartphone seen from the front with a blank bright screen",
+    "prop_sacola": "A single reusable supermarket bag full of groceries, a baguette and vegetables sticking out",
+    "prop_bola_neve": "A single big round cartoon snowball with a little snow trail",
+}.items()}
+CRESCI_POSES = {
+    "leo_preocupado": _pose("LEO, a 22-year-old Brazilian young man with light-brown skin, short wavy black hair with a "
+                            "small fade, light stubble, wearing an oversized mustard-yellow hoodie, black joggers and white "
+                            "sneakers, both hands on his head, eyes wide, panicked funny expression"),
+    "leo_feliz": _pose("LEO, a 22-year-old Brazilian young man with light-brown skin, short wavy black hair with a "
+                       "small fade, light stubble, wearing an oversized mustard-yellow hoodie, black joggers and white "
+                       "sneakers, holding a smartphone up proudly, big confident grin"),
+    "tati_explica": _pose("TATI, a 27-year-old Brazilian young woman with dark-brown skin, shoulder-length box braids "
+                          "tied half up, small round glasses, wearing a denim jacket over a white t-shirt, olive cargo "
+                          "pants and black boots, one hand raised pointing to the side as if explaining a chart, "
+                          "calm knowing smile", "her"),
+    "tati_bracos": _pose("TATI, a 27-year-old Brazilian young woman with dark-brown skin, shoulder-length box braids "
+                         "tied half up, small round glasses, wearing a denim jacket over a white t-shirt, olive cargo "
+                         "pants and black boots, arms crossed, one eyebrow raised, ironic smile", "her"),
+}
+
 if __name__ == "__main__":
     if os.getenv("CONJUNTO") == "rig":
         PEDIDOS = RIG
@@ -116,6 +144,9 @@ if __name__ == "__main__":
         PEDIDOS = FAMILIA_RIG
     elif os.getenv("CONJUNTO") == "cresci":
         PEDIDOS = CRESCI
+        ESTILO = ESTILO_ADULTO
+    elif os.getenv("CONJUNTO") == "cresci2":
+        PEDIDOS = {**CRESCI_POSES, **CRESCI_PROPS}
         ESTILO = ESTILO_ADULTO
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "ficha")
     out.mkdir(parents=True, exist_ok=True)
