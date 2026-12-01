@@ -566,7 +566,7 @@ class Cena:
         cartas = [(41, "O mínimo é\ndesconto"), (42, "Sem usar, a dívida\npara de crescer"),
                   (44, "Parcelar\nresolve")]
         for k, (idx, txt) in enumerate(cartas):
-            cx = 260 + k * 440
+            cx = 240 + k * 400
             cy = 520
             tv = self.t_de(idx) + 0.3
             vir = clamp((t - tv) / 0.5)
