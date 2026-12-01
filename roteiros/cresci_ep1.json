@@ -1,76 +1,265 @@
 {
  "titulo": "Paguei o mínimo do cartão e a dívida quase dobrou",
- "vozes": {"LEO": "Achird", "TATI": "Sulafat"},
+ "vozes": {
+  "LEO": "Achird",
+  "TATI": "Sulafat"
+ },
  "falas": [
-  ["CENA", "Gancho. Léo no sofá, celular na mão, abrindo a fatura. O número cresce como placar de jogo."],
-  ["LEO", "Eu paguei. Eu PAGUEI. Como é que a fatura ficou maior?"],
-  ["TELA", "Pagar o mínimo do cartão: o que acontece com o resto?"],
-  ["CENA", "Vinheta Cresci, Ferrou!"],
-
-  ["CENA", "Flashback, três meses antes. Léo recebe o primeiro cartão de crédito pelo correio e abre como se fosse presente."],
-  ["LEO", "Olha isso. Limite de mil e quinhentos reais. O banco confia em mim. Alguém nesse mundo confia em mim."],
-  ["CENA", "Montagem rápida, um plim a cada compra: fone de ouvido, jaqueta, rodízio com os amigos, uma assinatura de jogo."],
-  ["LEO", "Esse fone eu precisava. Essa jaqueta também, tá frio. O rodízio foi aniversário do Caio, não dava pra faltar."],
-  ["CENA", "A fatura chega: R$ 800. Ao lado, em letra menor: pagamento mínimo R$ 120."],
-  ["LEO", "Oitocentos? Tranquilo. Olha aqui: pagamento mínimo, cento e vinte. O próprio banco tá me dando um desconto."],
-  ["CENA", "Ele paga R$ 120 e sai feliz. Os R$ 680 que sobraram caem numa caixa escrita rotativo. A caixa fecha com um clique."],
-  ["LEO", "Pronto. Fatura paga. Adulto responsável."],
-
-  ["CENA", "Mês seguinte. A fatura chega maior. Léo paga o mínimo de novo. No terceiro mês, o número na tela já passou de mil."],
-  ["LEO", "Gente, eu nem comprei nada esse mês. Quase nada. Tá, comprei umas coisas."],
-
-  ["CENA", "Corredor do prédio. Tati vem com a sacola do mercado e vê o Léo sentado no chão, olhando o celular."],
-  ["TATI", "Deixa eu adivinhar. Pagou o mínimo."],
-  ["LEO", "Como é que você sabe?"],
-  ["TATI", "Essa cara. Eu já fiz essa cara."],
-  ["LEO", "Era uma opção da fatura! Tava escrito lá, pagamento mínimo."],
-  ["TATI", "Era uma opção de empréstimo. Tudo o que você não paga da fatura vira crédito rotativo, e o rotativo é o empréstimo mais caro do país."],
-  ["TATI", "Em junho deste ano, a taxa média chegou a quatrocentos e quarenta e dois vírgula quatro por cento ao ano, segundo o Banco Central."],
-  ["TELA", "442,4% ao ano (Banco Central, junho de 2026)"],
-  ["LEO", "Quatrocentos por cento? Isso nem existe."],
-  ["TATI", "Existe, e você está pagando."],
-  ["LEO", "Mas quanto é isso em dinheiro? Eu não sou bom de porcentagem."],
-  ["TATI", "Vamos fazer com o seu. Quatrocentos e quarenta e dois por cento ao ano dá uns quinze por cento por mês. Você deixou seiscentos e oitenta no rotativo."],
-  ["CENA", "Tela: R$ 680 vira uma bola de neve rolando por um gráfico de meses."],
-  ["TATI", "No mês seguinte, só de juros, já passa de setecentos e oitenta. No outro, novecentos. No terceiro, mais de mil. E isso sem você comprar mais nada."],
-  ["LEO", "Eu comprei mais coisa."],
-  ["TATI", "Eu sei. Por isso o seu tá pior que o meu exemplo."],
-
-  ["TATI", "Agora a parte boa. Desde janeiro de dois mil e vinte e quatro tem uma lei que trava essa bola de neve. Os juros e encargos do rotativo e do parcelamento da fatura não podem passar de cem por cento do valor original da dívida."],
-  ["CENA", "Tela: a bola de neve bate num teto de vidro escrito R$ 1.360."],
-  ["TATI", "Então os seus seiscentos e oitenta podem virar no máximo mil trezentos e sessenta. Uma dívida de mil pode chegar a dois mil. Mais que isso, não."],
-  ["LEO", "Ah, então eu tô protegido."],
-  ["TATI", "Protegido de pagar o triplo. Ainda pode pagar o dobro."],
-  ["LEO", "Isso não é proteção, é desconto de cinquenta por cento no prejuízo."],
-  ["TATI", "Gostei. Pode usar."],
-  ["TATI", "E tem mais: o banco não deixa você no rotativo pra sempre. Depois de um mês, ele tem que te oferecer o parcelamento da fatura, que tem juros menores. Menores. Continua sendo juros."],
-  ["CENA", "Léo tenta fazer a conta nos dedos, se perde e desiste."],
-
-  ["CENA", "Tela com três cartas viradas para baixo: mitos do cartão. Tati vira uma de cada vez."],
-  ["TATI", "Antes dos passos, três coisas que todo mundo acha e estão erradas."],
-  ["TATI", "Primeira: o mínimo é um desconto. Não é. O mínimo é o quanto você paga para o banco te emprestar o resto."],
-  ["TATI", "Segunda: se eu não usar mais o cartão, a dívida para de crescer. Também não. Os juros continuam correndo em cima do que ficou."],
-  ["TATI", "Terceira: parcelar a fatura resolve. Parcelar organiza. Resolver é pagar. Antes de aceitar, olha quanto vai sair no total, não só a parcela."],
-  ["LEO", "Eu acreditava nas três."],
-  ["TATI", "Todo mundo acredita nas três. É por isso que o rotativo dá lucro."],
-
-  ["CENA", "Os 3 passos. Tela de lista, Tati aponta cada item."],
-  ["TATI", "Agora o que fazer. Primeiro: pare de usar o cartão até a dívida acabar. Se não, você paga juros e ainda compra mais."],
-  ["LEO", "Parar total?"],
-  ["TATI", "Total. Tira do aplicativo de delivery, tira do aplicativo de corrida, tira de tudo que tá salvo."],
-  ["TATI", "Segundo: troque a dívida cara por uma mais barata. Pergunte ao banco qual é o parcelamento com o menor juro e compare com um empréstimo pessoal ou consignado. Olhe o Custo Efetivo Total, o CET, e não o tamanho da parcela."],
-  ["LEO", "Pegar um empréstimo pra pagar outro? Isso não é loucura?"],
-  ["TATI", "Loucura é ficar no empréstimo mais caro quando existe um mais barato. Você troca, e para de usar o cartão. As duas coisas juntas."],
-  ["TATI", "Terceiro: confira se o teto está sendo respeitado. Some o que já foi cobrado de juros e encargos dessa dívida. Se passar do valor original, reclame no banco e depois no consumidor ponto gov ponto br."],
-  ["LEO", "Dá pra reclamar?"],
-  ["TATI", "Dá. É lei. Guarda as faturas."],
-
-  ["CENA", "Fecho. Léo pega uma tesoura e corta o cartão no meio, com cara de herói de filme."],
-  ["TATI", "Não precisa cortar, era só parar de usar."],
-  ["LEO", "Eu me conheço."],
-  ["CENA", "O celular dele apita: Seu novo cartão virtual está pronto para uso."],
-  ["LEO", "Não."],
-  ["TELA", "No próximo episódio: o primeiro salário do Léo sumiu em 5 dias."],
-  ["TELA", "Comenta qual foi o seu 'cresci, ferrou' com cartão."]
+  [
+   "CENA",
+   "Gancho. Léo no sofá, celular na mão, abrindo a fatura. O número cresce como placar de jogo."
+  ],
+  [
+   "LEO",
+   "Eu paguei. Eu PAGUEI. Como é que a fatura ficou maior?"
+  ],
+  [
+   "TELA",
+   "Pagar o mínimo do cartão: o que acontece com o resto?"
+  ],
+  [
+   "CENA",
+   "Vinheta Cresci, Ferrou!"
+  ],
+  [
+   "CENA",
+   "Flashback, três meses antes. Léo recebe o primeiro cartão de crédito pelo correio e abre como se fosse presente."
+  ],
+  [
+   "LEO",
+   "Olha isso. Limite de mil e quinhentos reais. O banco confia em mim. Alguém nesse mundo confia em mim."
+  ],
+  [
+   "CENA",
+   "Montagem rápida, um plim a cada compra: fone de ouvido, jaqueta, rodízio com os amigos, uma assinatura de jogo."
+  ],
+  [
+   "LEO",
+   "Esse fone eu precisava. Essa jaqueta também, tá frio. O rodízio foi aniversário do Caio, não dava pra faltar."
+  ],
+  [
+   "CENA",
+   "A fatura chega: R$ 800. Ao lado, em letra menor: pagamento mínimo R$ 120."
+  ],
+  [
+   "LEO",
+   "Oitocentos? Tranquilo. Olha aqui: pagamento mínimo, cento e vinte. O próprio banco tá me dando um desconto."
+  ],
+  [
+   "CENA",
+   "Ele paga R$ 120 e sai feliz. Os R$ 680 que sobraram caem numa caixa escrita rotativo. A caixa fecha com um clique."
+  ],
+  [
+   "LEO",
+   "Pronto. Fatura paga. Adulto responsável."
+  ],
+  [
+   "CENA",
+   "Mês seguinte. A fatura chega maior. Léo paga o mínimo de novo. No terceiro mês, o número na tela já passou de mil."
+  ],
+  [
+   "LEO",
+   "Gente, eu nem comprei nada esse mês. Quase nada. Tá, comprei umas coisas."
+  ],
+  [
+   "CENA",
+   "Corredor do prédio. Tati vem com a sacola do mercado e vê o Léo sentado no chão, olhando o celular."
+  ],
+  [
+   "TATI",
+   "Deixa eu adivinhar. Pagou o mínimo."
+  ],
+  [
+   "LEO",
+   "Como é que você sabe?"
+  ],
+  [
+   "TATI",
+   "Essa cara. Eu já fiz essa cara."
+  ],
+  [
+   "LEO",
+   "Era uma opção da fatura! Tava escrito lá, pagamento mínimo."
+  ],
+  [
+   "TATI",
+   "Era uma opção de empréstimo. Tudo o que você não paga da fatura vira crédito rotativo, e o rotativo é o empréstimo mais caro do país."
+  ],
+  [
+   "TATI",
+   "Em junho deste ano, a taxa média chegou a quatrocentos e quarenta e dois vírgula quatro por cento ao ano, segundo o Banco Central."
+  ],
+  [
+   "TELA",
+   "442,4% ao ano (Banco Central, junho de 2026)"
+  ],
+  [
+   "LEO",
+   "Quatrocentos por cento? Isso nem existe."
+  ],
+  [
+   "TATI",
+   "Existe, e você está pagando."
+  ],
+  [
+   "LEO",
+   "Mas quanto é isso em dinheiro? Eu não sou bom de porcentagem."
+  ],
+  [
+   "TATI",
+   "Vamos fazer com o seu. Quatrocentos e quarenta e dois por cento ao ano dá uns quinze por cento por mês. Você deixou seiscentos e oitenta no rotativo."
+  ],
+  [
+   "CENA",
+   "Tela: R$ 680 vira uma bola de neve rolando por um gráfico de meses."
+  ],
+  [
+   "TATI",
+   "No mês seguinte, só de juros, já passa de setecentos e oitenta. No outro, novecentos. No terceiro, mais de mil. E isso sem você comprar mais nada."
+  ],
+  [
+   "LEO",
+   "Eu comprei mais coisa."
+  ],
+  [
+   "TATI",
+   "Eu sei. Por isso o seu tá pior que o meu exemplo."
+  ],
+  [
+   "TATI",
+   "Agora a parte boa. Desde janeiro de dois mil e vinte e quatro tem uma lei que trava essa bola de neve. Os juros e encargos do rotativo e do parcelamento da fatura não podem passar de cem por cento do valor original da dívida."
+  ],
+  [
+   "CENA",
+   "Tela: a bola de neve bate num teto de vidro escrito R$ 1.360."
+  ],
+  [
+   "TATI",
+   "Então os seus seiscentos e oitenta podem virar no máximo mil trezentos e sessenta. Uma dívida de mil pode chegar a dois mil. Mais que isso, não."
+  ],
+  [
+   "LEO",
+   "Ah, então eu tô protegido."
+  ],
+  [
+   "TATI",
+   "Protegido de pagar o triplo. Ainda pode pagar o dobro."
+  ],
+  [
+   "LEO",
+   "Isso não é proteção, é desconto de cinquenta por cento no prejuízo."
+  ],
+  [
+   "TATI",
+   "Gostei. Pode usar."
+  ],
+  [
+   "TATI",
+   "E tem mais: o banco não deixa você no rotativo pra sempre. Depois de um mês, ele tem que te oferecer o parcelamento da fatura, que tem juros menores. Menores. Continua sendo juros."
+  ],
+  [
+   "CENA",
+   "Léo tenta fazer a conta nos dedos, se perde e desiste."
+  ],
+  [
+   "CENA",
+   "Tela com três cartas viradas para baixo: mitos do cartão. Tati vira uma de cada vez."
+  ],
+  [
+   "TATI",
+   "Antes dos passos, três coisas que todo mundo acha e estão erradas."
+  ],
+  [
+   "TATI",
+   "Primeira: o mínimo é um desconto. Não é. O mínimo é o quanto você paga para o banco te emprestar o resto."
+  ],
+  [
+   "TATI",
+   "Segunda: se eu não usar mais o cartão, a dívida para de crescer. Também não."
+  ],
+  [
+   "TATI",
+   "Os juros continuam correndo em cima do que ficou."
+  ],
+  [
+   "TATI",
+   "Terceira: parcelar a fatura resolve. Parcelar organiza. Resolver é pagar. Antes de aceitar, olha quanto vai sair no total, não só a parcela."
+  ],
+  [
+   "LEO",
+   "Eu acreditava nas três."
+  ],
+  [
+   "TATI",
+   "Todo mundo acredita nas três. É por isso que o rotativo dá lucro."
+  ],
+  [
+   "CENA",
+   "Os 3 passos. Tela de lista, Tati aponta cada item."
+  ],
+  [
+   "TATI",
+   "Agora o que fazer. Primeiro: pare de usar o cartão até a dívida acabar. Se não, você paga juros e ainda compra mais."
+  ],
+  [
+   "LEO",
+   "Parar total?"
+  ],
+  [
+   "TATI",
+   "Total. Tira do aplicativo de delivery, tira do aplicativo de corrida, tira de tudo que tá salvo."
+  ],
+  [
+   "TATI",
+   "Segundo: troque a dívida cara por uma mais barata. Pergunte ao banco qual é o parcelamento com o menor juro e compare com um empréstimo pessoal ou consignado. Olhe o Custo Efetivo Total, o CET, e não o tamanho da parcela."
+  ],
+  [
+   "LEO",
+   "Pegar um empréstimo pra pagar outro? Isso não é loucura?"
+  ],
+  [
+   "TATI",
+   "Loucura é ficar no empréstimo mais caro quando existe um mais barato. Você troca, e para de usar o cartão. As duas coisas juntas."
+  ],
+  [
+   "TATI",
+   "Terceiro: confira se o teto está sendo respeitado. Some o que já foi cobrado de juros e encargos dessa dívida. Se passar do valor original, reclame no banco e depois no consumidor ponto gov ponto br."
+  ],
+  [
+   "LEO",
+   "Dá pra reclamar?"
+  ],
+  [
+   "TATI",
+   "Dá. É lei. Guarda as faturas."
+  ],
+  [
+   "CENA",
+   "Fecho. Léo pega uma tesoura e corta o cartão no meio, com cara de herói de filme."
+  ],
+  [
+   "TATI",
+   "Não precisa cortar, era só parar de usar."
+  ],
+  [
+   "LEO",
+   "Eu me conheço."
+  ],
+  [
+   "CENA",
+   "O celular dele apita: Seu novo cartão virtual está pronto para uso."
+  ],
+  [
+   "LEO",
+   "Não."
+  ],
+  [
+   "TELA",
+   "No próximo episódio: o primeiro salário do Léo sumiu em 5 dias."
+  ],
+  [
+   "TELA",
+   "Comenta qual foi o seu 'cresci, ferrou' com cartão."
+  ]
  ]
 }

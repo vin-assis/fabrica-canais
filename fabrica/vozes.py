@@ -131,9 +131,11 @@ def _num_por_extenso(t):
 
 
 def _norm(t):
-    t = unicodedata.normalize("NFD", _num_por_extenso(t).lower())
+    t = re.sub(r"(?<=[a-z])\.(?=[a-z])", " ponto ", t.lower())  # consumidor.gov.br
+    t = unicodedata.normalize("NFD", _num_por_extenso(t))
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.findall(r"[a-z0-9]+", t)
+    # "parar" dito "pará" é fala normal: ignora o r final
+    return [re.sub(r"(?<=[aei])r$", "", w) for w in re.findall(r"[a-z0-9]+", t)]
 
 
 def confere(texto, ouvido):
