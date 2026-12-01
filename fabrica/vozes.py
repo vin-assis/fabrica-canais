@@ -191,6 +191,9 @@ def monta(falas, vozes, pasta, nome):
     pcm_total, t, relatorio = b"", 0.0, []
     silencio = b"\x00\x00" * int(PAUSA * RATE)
     for i, (pers, texto) in enumerate(falas):
+        if pers not in vozes:  # CENA e TELA: só marcam o tempo, para a animação
+            relatorio.append({"i": i, "personagem": pers, "texto": texto, "inicio": round(t, 2), "ok": True})
+            continue
         res, pcm = fala(texto, vozes[pers], pers, pasta / f"{nome}_{i:03d}.wav")
         res.update({"i": i, "personagem": pers, "voz": vozes[pers], "inicio": round(t, 2)})
         relatorio.append(res)
@@ -202,6 +205,8 @@ def monta(falas, vozes, pasta, nome):
                     "-b:a", "160k", str(pasta / f"{nome}.mp3")], check=True)
     (pasta / f"{nome}.json").write_text(json.dumps(relatorio, ensure_ascii=False, indent=1))
     reprov = [r for r in relatorio if not r["ok"]]
+    for r in reprov:
+        print(f"  REPROVADA {r['i']}: {r['texto']} | ouvido: {r['ouvido']}", flush=True)
     print(f"{nome}: {len(relatorio)} falas, {len(reprov)} reprovadas, {t:.1f} s", flush=True)
     return relatorio
 
