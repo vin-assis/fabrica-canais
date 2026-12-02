@@ -116,9 +116,25 @@ def _transcreve(path):
                           "-f", "s16le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
     # sem forçar o idioma: se a voz sair em inglês, a transcrição sai em inglês e a fala é reprovada
-    segs, info = _whisper.transcribe(audio, beam_size=5, vad_filter=False)
+    segs, info = _whisper.transcribe(audio, beam_size=5, vad_filter=False, word_timestamps=True)
+    segs = list(segs)
     texto = " ".join(s.text for s in segs)
-    return texto, info.language, round(info.language_probability, 2)
+    palavras = [(w.word, w.start) for s in segs for w in (s.words or [])]
+    return texto, info.language, round(info.language_probability, 2), palavras
+
+
+def _corta_repeticao(texto, palavras):
+    """A voz às vezes lê a frase duas vezes. Devolve o segundo em que a repetição começa, ou None."""
+    alvo = _norm(texto)[:3]
+    n = len(_norm(texto))
+    toks = []
+    for k, (w, a) in enumerate(palavras):
+        for tk in _norm(w):
+            toks.append((tk, a))
+    for j in range(max(2, n // 2), len(toks) - 2):
+        if [toks[j + m][0] for m in range(3)] == alvo:
+            return max(0.0, toks[j][1] - 0.12)
+    return None
 
 
 def _num_por_extenso(t):
@@ -172,8 +188,16 @@ def fala(texto, voz, personagem, out, tentativas=4, nota_min=0.9):
         pcm, modelo = _gera(texto, voz, ESTILO[personagem])
         pcm = _apara(pcm)
         _salva_wav(pcm, out)
-        ouvido, idioma, prob = _transcreve(out)
+        ouvido, idioma, prob, palavras = _transcreve(out)
         nota, faltando = confere(texto, ouvido)
+        if nota < nota_min and len(_norm(ouvido)) >= 1.6 * len(_norm(texto)):
+            corte = _corta_repeticao(texto, palavras)
+            if corte:
+                pcm = pcm[:int(corte * RATE) * 2]
+                _salva_wav(pcm, out)
+                ouvido, idioma, prob, palavras = _transcreve(out)
+                nota, faltando = confere(texto, ouvido)
+                print(f"  repetição cortada em {corte:.2f} s", flush=True)
         if idioma != "pt" and len(pcm) / 2 / RATE > 2.0:  # em fala de 1 s a detecção de idioma erra
             nota = 0.0
         res = {"texto": texto, "ouvido": ouvido.strip(), "nota": nota, "faltando": faltando,
