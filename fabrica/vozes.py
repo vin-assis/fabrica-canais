@@ -205,6 +205,8 @@ def monta(falas, vozes, pasta, nome):
     _salva_wav(pcm_total, wav)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5",
                     "-b:a", "160k", str(pasta / f"{nome}.mp3")], check=True)
+    from fabrica.palavras import palavras
+    (pasta / f"{nome}_palavras.json").write_text(json.dumps(palavras(wav), ensure_ascii=False))
     (pasta / f"{nome}.json").write_text(json.dumps(relatorio, ensure_ascii=False, indent=1))
     reprov = [r for r in relatorio if not r["ok"]]
     for r in reprov:
