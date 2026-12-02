@@ -1,0 +1,184 @@
+{
+ "titulo": "Por que o trevo da rodovia te faz virar à direita para ir à esquerda",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Você está na rodovia e quer virar à esquerda. Mas a placa manda você sair pela direita."
+  ],
+  [
+   "NARRADOR",
+   "Aí você entra numa curva que não acaba nunca. Vira, vira, vira... e quando sai, está indo exatamente para onde queria."
+  ],
+  [
+   "NARRADOR",
+   "Você acabou de virar à esquerda fazendo três curvas para a direita. E isso não é erro de projeto. É de propósito."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "cruzamento"
+  ],
+  [
+   "NARRADOR",
+   "Para entender, imagina duas estradas movimentadas se cruzando. O jeito mais simples é um cruzamento com semáforo."
+  ],
+  [
+   "NARRADOR",
+   "Só que aí metade dos carros fica sempre parada esperando a outra metade passar. Numa rodovia, isso vira fila de quilômetros."
+  ],
+  [
+   "CENA",
+   "viaduto"
+  ],
+  [
+   "NARRADOR",
+   "A primeira ideia é óbvia: põe uma estrada por cima da outra. Um viaduto. Quem segue reto nunca mais precisa parar."
+  ],
+  [
+   "NARRADOR",
+   "Mas e quem quer mudar de estrada?"
+  ],
+  [
+   "CENA",
+   "direita"
+  ],
+  [
+   "NARRADOR",
+   "Virar à direita é fácil. Uma rampa sai da pista, faz uma curva suave e entra na outra estrada. Ninguém cruza a frente de ninguém."
+  ],
+  [
+   "CENA",
+   "esquerda"
+  ],
+  [
+   "NARRADOR",
+   "O problema é virar à esquerda. Para isso, você teria que atravessar a pista de quem vem no sentido contrário."
+  ],
+  [
+   "NARRADOR",
+   "A solução foi esta: em vez de virar à esquerda, você passa por baixo do viaduto, sai pela direita e dá uma volta de duzentos e setenta graus."
+  ],
+  [
+   "NARRADOR",
+   "Noventa, cento e oitenta, duzentos e setenta. Quando a volta termina, você está apontado para a esquerda, e sem ter cruzado a frente de ninguém."
+  ],
+  [
+   "CENA",
+   "trevo_completo"
+  ],
+  [
+   "NARRADOR",
+   "Agora faz isso para os quatro lados. Quatro voltas para quem vira à esquerda, quatro rampas para quem vira à direita."
+  ],
+  [
+   "NARRADOR",
+   "Visto de cima, o desenho parece um trevo de quatro folhas. Daí o nome."
+  ],
+  [
+   "CENA",
+   "historia"
+  ],
+  [
+   "NARRADOR",
+   "O primeiro a patentear essa ideia foi um engenheiro civil americano chamado Arthur Hale, que morava em Maryland."
+  ],
+  [
+   "NARRADOR",
+   "Em maio de mil novecentos e quinze, ele pediu a patente de um jeito novo de cruzar ruas. A patente saiu no ano seguinte."
+  ],
+  [
+   "NARRADOR",
+   "O primeiro trevo dos Estados Unidos foi aberto em mil novecentos e vinte e nove, em Woodbridge, Nova Jersey, no encontro de duas estradas muito movimentadas."
+  ],
+  [
+   "NARRADOR",
+   "A ideia se espalhou, e hoje existem trevos assim no mundo inteiro."
+  ],
+  [
+   "CENA",
+   "entrelacamento"
+  ],
+  [
+   "NARRADOR",
+   "Só que o trevo tem um defeito escondido. Olha este trecho aqui, entre duas folhas."
+  ],
+  [
+   "NARRADOR",
+   "Tem um carro saindo da volta e entrando na rodovia. E, no mesmo pedaço, outro carro querendo sair da rodovia para entrar na próxima volta."
+  ],
+  [
+   "NARRADOR",
+   "Os dois precisam trocar de faixa ao mesmo tempo, num espaço curto. Os engenheiros chamam isso de entrelaçamento."
+  ],
+  [
+   "NARRADOR",
+   "Com pouco movimento, ninguém percebe. Com muito, um freia, o de trás freia também, e o trevo inteiro trava."
+  ],
+  [
+   "CENA",
+   "dados"
+  ],
+  [
+   "NARRADOR",
+   "Um estudo do Departamento de Transportes da Virgínia comparou tipos de trevo e viu que, no trevo completo, o lugar onde mais acontecia batida era justamente essa área de entrelaçamento."
+  ],
+  [
+   "NARRADOR",
+   "E as voltas apertadas têm outro problema: caminhão que entra rápido demais pode tombar."
+  ],
+  [
+   "CENA",
+   "fim_woodbridge"
+  ],
+  [
+   "NARRADOR",
+   "O trânsito cresceu tanto que o trevo de Woodbridge, o primeiro do país, foi considerado ultrapassado. Em dois mil e seis, foi demolido."
+  ],
+  [
+   "CENA",
+   "solucoes"
+  ],
+  [
+   "NARRADOR",
+   "Hoje, onde o movimento é grande, os trevos estão sendo trocados ou remendados."
+  ],
+  [
+   "NARRADOR",
+   "Uma saída é criar pistas paralelas ao lado da rodovia, só para o entrelaçamento. A bagunça continua, mas sai da pista principal."
+  ],
+  [
+   "NARRADOR",
+   "Outra é o meio trevo, que tira algumas das voltas e resolve parte das conversões com outro tipo de rampa."
+  ],
+  [
+   "NARRADOR",
+   "E nos cruzamentos mais movimentados entram os viadutos em vários andares, onde cada conversão ganha a sua própria rampa."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Mas o trevo ainda está em todo lugar, porque é simples e funciona bem quando o movimento não é tão grande."
+  ],
+  [
+   "NARRADOR",
+   "Então, da próxima vez que a placa mandar você sair pela direita para ir à esquerda, já sabe: são três curvas para a direita, uma ideia de mais de cem anos."
+  ],
+  [
+   "TELA",
+   "Qual trevo da sua cidade é o pior? Conta nos comentários."
+  ]
+ ]
+}

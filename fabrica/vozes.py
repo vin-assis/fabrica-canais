@@ -28,6 +28,8 @@ RATE = 24000
 PAUSA = 0.35  # segundos entre falas
 
 ESTILO = {
+    "NARRADOR": "Fale em português do Brasil, sotaque paulista neutro. Narrador de canal de curiosidades: voz adulta, "
+                "calorosa e curiosa, ritmo de conversa, como quem conta uma descoberta para um amigo. Sem tom de locutor de rádio.",
     "LEO": "Fale em português do Brasil, sotaque paulista neutro. Voz de um rapaz de 22 anos, "
            "animado, impulsivo, meio atrapalhado, com timing de comédia.",
     "TATI": "Fale em português do Brasil, sotaque paulista neutro. Voz de uma mulher de 27 anos, "
@@ -222,8 +224,8 @@ def main():
         for k, par in enumerate(PARES_TESTE, 1):
             monta(TRECHO_TESTE, par, out, f"par{k}_leo-{par['LEO']}_tati-{par['TATI']}")
     else:
-        ep = json.loads(Path(f"roteiros/cresci_{sys.argv[2]}.json").read_text())
-        monta(ep["falas"], ep["vozes"], out, f"cresci_{sys.argv[2]}")
+        ep = json.loads(Path(f"roteiros/{sys.argv[2]}.json").read_text())
+        monta(ep["falas"], ep["vozes"], out, sys.argv[2])
     for f in out.glob("*_[0-9][0-9][0-9].wav"):
         f.unlink()
 
