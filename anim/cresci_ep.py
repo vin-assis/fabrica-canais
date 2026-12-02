@@ -116,7 +116,7 @@ HOLD = {0: 1.0, 2: 2.4, 3: 2.6, 4: 2.2, 6: 3.4, 8: 2.2, 10: 3.2, 12: 3.4, 14: 2.
 GAP = 0.28
 
 
-def linha_do_tempo(falas, rel, voz):
+def linha_do_tempo(falas, rel, voz, ouvidas=None):
     segs, t = [], 0.6
     pcm_out = []
     for i, (pers, texto) in enumerate(falas):
@@ -125,7 +125,12 @@ def linha_do_tempo(falas, rel, voz):
             a = int(r["inicio"] * SR)
             b = a + int(r["dur"] * SR)
             trecho = voz[a:b]
-            segs.append({"i": i, "p": pers, "texto": texto, "t0": t, "t1": t + r["dur"], "audio": trecho})
+            seg = {"i": i, "p": pers, "texto": texto, "t0": t, "t1": t + r["dur"], "audio": trecho}
+            if ouvidas is not None:
+                ini, fim = r["inicio"], r["inicio"] + r["dur"]
+                minhas = [dict(o, a=o["a"] - ini, b=o["b"] - ini) for o in ouvidas if ini <= (o["a"] + o["b"]) / 2 < fim]
+                seg["leg"] = blocos_legenda(exibe(tempos_palavras(texto, minhas)))
+            segs.append(seg)
             t += r["dur"] + GAP
         else:
             d = HOLD.get(i, 1.5)
@@ -166,25 +171,83 @@ EXIBE = [
 ]
 
 
-def texto_tela(t):
-    for a, b in EXIBE:
-        t = t.replace(a, b)
-    return t
+def _toks(palavra):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from fabrica.vozes import _norm
+    return _norm(palavra)
 
 
-def blocos_legenda(texto, dur, maxc=42):
-    """Quebra a fala em blocos de uma linha e dá tempo a cada palavra pelo tamanho."""
-    palavras = texto_tela(texto).split()
-    pesos = [len(p) + 2 + (6 if re.search(r"[.!?]$", p) else 2 if p.endswith(",") else 0) for p in palavras]
-    tot = sum(pesos)
-    t, tempos = 0.05 * dur, []
-    util = dur * 0.93
-    for p, w in zip(palavras, pesos):
-        d = util * w / tot
-        tempos.append((p, t, t + d))
-        t += d
+def tempos_palavras(texto, ouvidas):
+    """Casa as palavras do roteiro com as palavras ouvidas (com tempo). Devolve [(palavra, a, b)]."""
+    import difflib
+    ws = texto.split()
+    st, sidx = [], []
+    for k, w in enumerate(ws):
+        for tk in _toks(w):
+            st.append(tk)
+            sidx.append(k)
+    ot, otime = [], []
+    for o in ouvidas:
+        for tk in _toks(o["w"]):
+            ot.append(tk)
+            otime.append((o["a"], o["b"]))
+    ini = [None] * len(ws)
+    fim = [None] * len(ws)
+    for bl in difflib.SequenceMatcher(None, st, ot, autojunk=False).get_matching_blocks():
+        for j in range(bl.size):
+            k = sidx[bl.a + j]
+            a, b = otime[bl.b + j]
+            ini[k] = a if ini[k] is None else min(ini[k], a)
+            fim[k] = b if fim[k] is None else max(fim[k], b)
+    # palavras sem par: interpola entre vizinhas
+    t0 = ouvidas[0]["a"] if ouvidas else 0.0
+    t1 = ouvidas[-1]["b"] if ouvidas else 1.0
+    k = 0
+    while k < len(ws):
+        if ini[k] is not None:
+            k += 1
+            continue
+        j = k
+        while j < len(ws) and ini[j] is None:
+            j += 1
+        a = fim[k - 1] if k > 0 else t0
+        b = ini[j] if j < len(ws) else t1
+        passo = (b - a) / (j - k)
+        for m in range(k, j):
+            ini[m], fim[m] = a + passo * (m - k), a + passo * (m - k + 1)
+        k = j
+    return list(zip(ws, ini, fim))
+
+
+def _limpa(w):
+    return re.sub(r"[^\wÀ-ú]", "", w.lower())
+
+
+def exibe(trios):
+    """Troca números falados pela forma escrita (442,4% em vez de quatrocentos e...), juntando os tempos."""
+    out, k = [], 0
+    pares = [(a.split(), b) for a, b in EXIBE]
+    while k < len(trios):
+        achou = False
+        for fala, mostra in pares:
+            n = len(fala)
+            if [_limpa(w) for w, _, _ in trios[k:k + n]] == [_limpa(w) for w in fala]:
+                ult = trios[k + n - 1][0]
+                pont = re.findall(r"[.,!?;:]+$", ult)
+                mostra = mostra.rstrip(".,!?") + (pont[0] if pont else "")
+                out.append((mostra, trios[k][1], trios[k + n - 1][2]))
+                k += n
+                achou = True
+                break
+        if not achou:
+            out.append(trios[k])
+            k += 1
+    return out
+
+
+def blocos_legenda(trios, maxc=42):
     blocos, cur = [], []
-    for item in tempos:
+    for item in trios:
         if cur and (len(" ".join(x[0] for x in cur + [item])) > maxc or re.search(r"[.!?]$", cur[-1][0])):
             blocos.append(cur)
             cur = []
@@ -195,13 +258,11 @@ def blocos_legenda(texto, dur, maxc=42):
 
 
 def desenha_legenda(base, seg, tl):
-    if "leg" not in seg:
-        seg["leg"] = blocos_legenda(seg["texto"], seg["t1"] - seg["t0"])
     bloco = None
-    for b in seg["leg"]:
-        if b[0][1] - 0.05 <= tl:
+    for b in seg.get("leg", []):
+        if b[0][1] - 0.08 <= tl:
             bloco = b
-    if not bloco or tl > bloco[-1][2] + 0.6:
+    if not bloco or tl > bloco[-1][2] + 0.5:
         return
     f = fonte(50)
     d = ImageDraw.Draw(base)
@@ -211,8 +272,9 @@ def desenha_legenda(base, seg, tl):
     x = W / 2 - larg / 2
     y = H - 118
     cor_nome = MOSTARDA if seg["p"] == "LEO" else (120, 170, 225)
-    for p, a, b in bloco:
-        cor = cor_nome if a <= tl < b + 0.08 else BRANCO
+    for k, (p, a, b) in enumerate(bloco):
+        prox = bloco[k + 1][1] if k + 1 < len(bloco) else b + 0.15
+        cor = cor_nome if a - 0.04 <= tl < max(b, prox) - 0.02 else BRANCO
         d.text((x, y), p, font=f, fill=cor, stroke_width=6, stroke_fill=PRETO)
         x += d.textlength(p + " ", font=f) + esp
 
@@ -761,7 +823,8 @@ def main():
     rot = json.loads((Path(pasta) / "cresci_ep1.json").read_text())
     rel = {r["i"]: r for r in json.loads((Path(pasta) / "cresci_ep1_rel.json").read_text())}
     voz = le_audio(Path(pasta) / "cresci_ep1.mp3")
-    segs, dur = linha_do_tempo(rot["falas"], rel, voz)
+    ouvidas = json.loads((Path(pasta) / "cresci_ep1_palavras.json").read_text())
+    segs, dur = linha_do_tempo(rot["falas"], rel, voz, ouvidas)
     cena = Cena(segs)
     fim = min(dur, fim or dur)
     mix = mixa(segs, dur, cena)
