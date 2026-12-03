@@ -1,0 +1,156 @@
+{
+ "titulo": "Por que a BR-101 se chama 101? O número da estrada é um endereço",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "A BR-101 passa pelo litoral. A BR-153 passa pertinho de Brasília. A BR-230 corta a Amazônia de um lado ao outro."
+  ],
+  [
+   "NARRADOR",
+   "Parece que os números foram sorteados. Não foram. O número de uma estrada federal é um endereço, e dá para ler o mapa do Brasil só com ele."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "regra"
+  ],
+  [
+   "NARRADOR",
+   "A regra aparece num decreto-lei de fevereiro de mil novecentos e sessenta e sete. Toda rodovia federal tem a sigla BR e três algarismos."
+  ],
+  [
+   "NARRADOR",
+   "O primeiro algarismo diz que tipo de estrada ela é. Os outros dois dizem onde ela fica."
+  ],
+  [
+   "NARRADOR",
+   "São cinco tipos. Zero, um, dois, três e quatro."
+  ],
+  [
+   "CENA",
+   "radiais"
+  ],
+  [
+   "NARRADOR",
+   "Começando pelo zero: as radiais. São as estradas que saem de Brasília em direção às pontas do país, como os raios de uma roda."
+  ],
+  [
+   "NARRADOR",
+   "Os dois últimos números funcionam como um relógio. Começam pelo norte e vão girando no sentido horário."
+  ],
+  [
+   "NARRADOR",
+   "A BR-010 sai de Brasília para o norte e chega a Belém. Por isso é a primeira. A BR-040, um pouco mais adiante no relógio, vai em direção ao Rio de Janeiro."
+  ],
+  [
+   "CENA",
+   "longitudinais"
+  ],
+  [
+   "NARRADOR",
+   "O um é das longitudinais: as que cortam o país de norte a sul, em pé no mapa."
+  ],
+  [
+   "NARRADOR",
+   "Aqui o número diz a distância do mar. O zero fica no extremo leste, o cinquenta passa por Brasília e o noventa e nove fica no extremo oeste."
+  ],
+  [
+   "NARRADOR",
+   "Agora faz sentido: a BR-101 é a longitudinal com o número mais baixo, então é a mais encostada no litoral."
+  ],
+  [
+   "NARRADOR",
+   "E a BR-153, que vai do Pará ao Rio Grande do Sul, tem final cinquenta e três porque passa perto do meio do país, bem pertinho do cinquenta de Brasília."
+  ],
+  [
+   "CENA",
+   "transversais"
+  ],
+  [
+   "NARRADOR",
+   "O dois é das transversais: deitadas no mapa, cortando o país de leste a oeste."
+  ],
+  [
+   "NARRADOR",
+   "Nelas, o número diz a altura no mapa. Quanto menor, mais ao norte. Quanto maior, mais ao sul."
+  ],
+  [
+   "NARRADOR",
+   "A BR-230, a Transamazônica, sai de Cabedelo, na Paraíba, e vai até Lábrea, no Amazonas. Final trinta: bem lá em cima."
+  ],
+  [
+   "NARRADOR",
+   "Já a BR-277, que atravessa o Paraná, tem final setenta e sete. Lá embaixo, no sul."
+  ],
+  [
+   "CENA",
+   "diagonais"
+  ],
+  [
+   "NARRADOR",
+   "O três é das diagonais, as estradas tortas no mapa. E aqui tem um truque."
+  ],
+  [
+   "NARRADOR",
+   "Se o número é par, a estrada vai de noroeste para sudeste. Se é ímpar, vai de nordeste para sudoeste."
+  ],
+  [
+   "NARRADOR",
+   "A BR-364, par, desce do Acre e de Rondônia em direção ao Sudeste. A BR-381, ímpar, corta Minas Gerais na outra diagonal."
+  ],
+  [
+   "CENA",
+   "ligacao"
+  ],
+  [
+   "NARRADOR",
+   "E o quatro é das estradas de ligação, que unem uma rodovia federal a outra, ou a uma cidade importante, ou à fronteira. A BR-470, em Santa Catarina, é uma delas."
+  ],
+  [
+   "CENA",
+   "teste"
+  ],
+  [
+   "NARRADOR",
+   "Então vamos testar. Se eu te disser BR-116, o que dá para saber sem olhar o mapa?"
+  ],
+  [
+   "NARRADOR",
+   "Começa com um: corta o país de norte a sul. Final dezesseis: perto do zero, então do lado leste, não muito longe do mar. Mais para dentro que a 101."
+  ],
+  [
+   "NARRADOR",
+   "É exatamente onde ela fica."
+  ],
+  [
+   "CENA",
+   "estados"
+  ],
+  [
+   "NARRADOR",
+   "E alguns estados usam a mesma lógica nas estradas estaduais. Em Minas Gerais, por exemplo, o primeiro algarismo também diz se a estrada é radial, transversal ou diagonal."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Da próxima vez que você ler o número de uma BR numa placa, já sabe: ele está te dizendo onde você está no mapa do Brasil."
+  ],
+  [
+   "TELA",
+   "Qual BR passa na sua cidade? Comenta que eu te digo que tipo ela é."
+  ]
+ ]
+}

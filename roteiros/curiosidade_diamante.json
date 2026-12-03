@@ -1,0 +1,176 @@
+{
+ "titulo": "O cruzamento que te manda para a contramão (e é mais seguro)",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Você está saindo da rodovia, entra no viaduto e, de repente, a pista te joga para o lado esquerdo."
+  ],
+  [
+   "NARRADOR",
+   "Os carros que vêm de frente agora passam à sua direita. Você está, literalmente, na contramão."
+  ],
+  [
+   "NARRADOR",
+   "E não é erro de sinalização. Foi desenhado assim. E, segundo quem estudou, é mais seguro do que o cruzamento normal."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "diamante"
+  ],
+  [
+   "NARRADOR",
+   "No vídeo do trevo, a gente viu como uma rodovia cruza outra sem semáforo. Só que o trevo ocupa muito espaço."
+  ],
+  [
+   "NARRADOR",
+   "Quando uma rodovia cruza uma avenida comum, um dos desenhos mais comuns é outro: o diamante."
+  ],
+  [
+   "NARRADOR",
+   "Uma rampa de cada lado para sair, uma para entrar, e dois semáforos em cima do viaduto. Visto de cima, as rampas formam um losango."
+  ],
+  [
+   "CENA",
+   "esquerda_dificil"
+  ],
+  [
+   "NARRADOR",
+   "O problema, de novo, é virar à esquerda."
+  ],
+  [
+   "NARRADOR",
+   "Quem quer entrar na rodovia pela esquerda precisa atravessar a pista de quem vem no sentido contrário. Então o semáforo ganha uma fase só para isso."
+  ],
+  [
+   "NARRADOR",
+   "Verde para quem segue reto num sentido. Verde para o outro sentido. Verde para quem vira. E cada fase a mais é mais tempo parado."
+  ],
+  [
+   "NARRADOR",
+   "Em Springfield, no Missouri, tinha um cruzamento assim onde virar à esquerda podia levar até vinte minutos."
+  ],
+  [
+   "CENA",
+   "ideia"
+  ],
+  [
+   "NARRADOR",
+   "A solução que resolveu Springfield parece loucura: trocar os carros de lado."
+  ],
+  [
+   "NARRADOR",
+   "Antes de subir no viaduto, um semáforo cruza os dois sentidos. Quem ia pela direita passa a andar pela esquerda, e vice-versa."
+  ],
+  [
+   "NARRADOR",
+   "Em cima do viaduto, todo mundo anda na contramão. No fim dele, outro semáforo destroca os lados, e cada um volta para a sua mão."
+  ],
+  [
+   "CENA",
+   "esquerda_livre"
+  ],
+  [
+   "NARRADOR",
+   "Agora olha quem quer virar à esquerda. Como já está do lado esquerdo da pista, é só seguir para a rampa. Não cruza a frente de ninguém e nem precisa parar."
+  ],
+  [
+   "NARRADOR",
+   "E os semáforos ficam mais simples. Cada um tem só duas fases: ora passa um sentido, ora passa o outro."
+  ],
+  [
+   "NARRADOR",
+   "Visto de cima, as duas pistas se cruzam e se afastam, como um losango esticado. Por isso o nome: diamante divergente."
+  ],
+  [
+   "CENA",
+   "inventor"
+  ],
+  [
+   "NARRADOR",
+   "Nos Estados Unidos, quem defendeu essa ideia foi Gilbert Chlewicki, quando ainda era estudante de pós-graduação na Universidade de Maryland."
+  ],
+  [
+   "NARRADOR",
+   "Em dois mil e três, ele apresentou o primeiro grande artigo sobre o assunto. Foi ele também quem batizou o desenho de diamante divergente."
+  ],
+  [
+   "CENA",
+   "franca"
+  ],
+  [
+   "NARRADOR",
+   "Só que, meses depois de ter a ideia, numa viagem em família à França, o ônibus de turismo passou por um cruzamento exatamente igual, em Versailles."
+  ],
+  [
+   "NARRADOR",
+   "Os franceses tinham construído pelo menos três desses nos anos setenta. A ideia já existia havia décadas, mas quase ninguém fora da França conhecia."
+  ],
+  [
+   "CENA",
+   "springfield"
+  ],
+  [
+   "NARRADOR",
+   "O primeiro dos Estados Unidos abriu em dois mil e nove, justamente naquele cruzamento de Springfield, onde a rodovia I-44 encontra a Rota 13."
+  ],
+  [
+   "NARRADOR",
+   "O plano original para ampliar o cruzamento custava dez milhões de dólares. O diamante divergente saiu por três vírgula dois milhões."
+  ],
+  [
+   "CENA",
+   "numeros"
+  ],
+  [
+   "NARRADOR",
+   "E os números de segurança explicam a pressa em copiar. O diamante comum tem vinte e seis pontos onde um carro pode bater em outro. O divergente tem catorze."
+  ],
+  [
+   "NARRADOR",
+   "No Missouri, um engenheiro do departamento de transportes contou que as batidas caíram entre quarenta e cinquenta por cento, quase de imediato."
+  ],
+  [
+   "NARRADOR",
+   "Hoje, os Estados Unidos têm mais de duzentos, espalhados por mais de trinta estados."
+  ],
+  [
+   "CENA",
+   "pedestre"
+  ],
+  [
+   "NARRADOR",
+   "Tem um porém. Quem anda a pé atravessa em duas etapas, parando numa ilha no meio, entre um sinal e outro."
+  ],
+  [
+   "NARRADOR",
+   "E na primeira vez, o motorista estranha. Por isso esses cruzamentos costumam ter muretas e setas bem marcadas, guiando o caminho."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "No fim, é a mesma lição do trevo: em engenharia de trânsito, o caminho mais esquisito muitas vezes é o mais seguro."
+  ],
+  [
+   "NARRADOR",
+   "O trevo te faz virar à direita para ir à esquerda. O diamante divergente te põe na contramão para você nunca cruzar a frente de ninguém."
+  ],
+  [
+   "TELA",
+   "Você já viu um cruzamento assim no Brasil? Conta onde nos comentários."
+  ]
+ ]
+}
