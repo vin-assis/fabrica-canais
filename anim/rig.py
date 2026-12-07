@@ -51,7 +51,7 @@ def partes(nome, caminho):
     from PIL import ImageFilter, ImageChops
     a = np.array(im).astype(int)
     azul = (a[..., 2] > a[..., 0] + 10)
-    amarelo = (a[..., 0] > 190) & (a[..., 1] > 160) & (a[..., 2] < 120)
+    amarelo = (a[..., 0] > 150) & (a[..., 1] > 125) & (a[..., 2] < 120) & (a[..., 1] > a[..., 2] + 50)
     bracos = Image.new("L", im.size, 0)
     if r.get("pele"):
         # cor de pele: mediana dos pixels do meio da zona do braço esquerdo
@@ -67,6 +67,12 @@ def partes(nome, caminho):
     for lado in ("braco_e", "braco_d"):
         zona = np.array(_mascara(im.size, r[lado].get("zona", r[lado]["poly"]))) > 0
         braco = zona & (a[..., 3] > 0) & ok_cor
+        # só a maior peça ligada: tira poeira da borda e restos da manga
+        from scipy import ndimage
+        lab, n = ndimage.label(ndimage.binary_opening(braco & (a[..., 3] > 100), iterations=4))
+        if n >= 1:
+            maior = np.argmax(np.bincount(lab.ravel())[1:]) + 1
+            braco = ndimage.binary_dilation(lab == maior, iterations=5) & braco
         m = Image.fromarray((braco * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
         out[lado] = Image.composite(im, vazio, m)
         tronco_m.paste(0, (0, 0), m)
@@ -89,6 +95,16 @@ def partes(nome, caminho):
     else:
         out["cabeca"] = vazio
     out["tronco"] = Image.composite(im, vazio, tronco_m)
+    # mangas: parte da camisa em volta dos ombros, redesenhada por cima dos braços
+    mg = Image.new("L", im.size, 0)
+    if not r.get("pele"):
+        for lado in ("braco_e", "braco_d"):
+            px, py = r[lado]["pivo"]
+            ImageDraw.Draw(mg).rectangle((px - 90, py - 140, px + 90, py + 12), fill=255)
+        manga = (amarelo | (a[..., :3].sum(-1) < 260)) & (a[..., 3] > 0)
+        mg = ImageChops.multiply(mg, Image.fromarray((manga * 255).astype(np.uint8)))
+        mg = ImageChops.multiply(mg, tronco_m)
+    out["mangas"] = Image.composite(im, vazio, mg)
     return out
 
 
@@ -117,15 +133,26 @@ def pose(nome, caminho, alt, braco_e=0, braco_d=0, perna_e=0, perna_d=0, cabeca=
     tela = Image.new("RGBA", (w + 2 * fx, h + fy), (0, 0, 0, 0))
 
     def poe(camada, piv, ang):
-        c = _gira(camada, piv, ang, esc)
-        tela.alpha_composite(c, (fx, fy))
+        # gira já dentro da tela com folga, senão o membro é cortado na borda do desenho
+        c = Image.new("RGBA", tela.size, (0, 0, 0, 0))
+        c.alpha_composite(camada, (fx, fy))
+        if abs(ang) >= 0.01:
+            c = c.rotate(ang, center=(fx + piv[0] * esc, fy + piv[1] * esc), resample=Image.BICUBIC)
+        tela.alpha_composite(c)
 
     if "perna_e" in r:
         poe(p["perna_e"], r["perna_e"]["pivo"], perna_e)
         poe(p["perna_d"], r["perna_d"]["pivo"], perna_d)
-    poe(p["braco_e"], r["braco_e"]["pivo"], braco_e)
-    poe(p["braco_d"], r["braco_d"]["pivo"], braco_d)
-    tela.alpha_composite(p["tronco"], (fx, fy))
+    if r.get("pele"):
+        poe(p["braco_e"], r["braco_e"]["pivo"], braco_e)
+        poe(p["braco_d"], r["braco_d"]["pivo"], braco_d)
+        tela.alpha_composite(p["tronco"], (fx, fy))
+    else:
+        # braços na frente do corpo (bater palma não some atrás do macacão); mangas por cima
+        tela.alpha_composite(p["tronco"], (fx, fy))
+        poe(p["braco_e"], r["braco_e"]["pivo"], braco_e)
+        poe(p["braco_d"], r["braco_d"]["pivo"], braco_d)
+        tela.alpha_composite(p["mangas"], (fx, fy))
     cab = p["cabeca"]
     if rosto_fn:
         cab = rosto_fn(cab, esc)
