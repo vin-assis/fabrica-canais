@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 import cresci_ep as C  # noqa: E402
 from rosto import rosto  # noqa: E402
+import rig  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 SR = 44100
@@ -89,6 +90,52 @@ def squash(t):
 
 
 # ---------- letra ----------
+LETRA_V4 = """Di! Co! Di-di-co!
+Vem dançar comigo, ô!
+Dico, Dico, tum-ca-tá,
+lá vem o Dico, pula pra lá!
+Dico, Dico, tum-ca-tum,
+pergunta tudo, um por um!
+Cabelo de mola, boing, boing!
+que pula e enrola, boing, boing!
+Camisa amarela, macacão azul,
+corre no quintal de norte a sul!
+Chama a vovó pra dançar também
+e canta o refrão que ele sabe bem:
+Dico, Dico, tum-ca-tá,
+lá vem o Dico, pula pra lá!
+Dico, Dico, tum-ca-tum,
+pergunta tudo, um por um!
+Por que o céu é azul?
+Por que a vaca faz muuu?
+Por que o bolo cresceu?
+Vovó explica, quem pergunta sou eu!
+Pergunta daqui, pergunta de lá,
+vem todo mundo junto cantar:
+Quem é que pula? É o Dico!
+Quem é que gira? É o Dico!
+Quem quer dormir? Ainda não!
+Então bate o pé e bate a mão!
+Shhh... um, dois, três...
+Dico, Dico, tum-ca-tá,
+lá vem o Dico, pula pra lá!
+Dico, Dico, tum-ca-tum,
+pergunta tudo, um por um!
+Tum-ca-tá!"""
+
+
+def alinha(ouvidas, letra_txt=LETRA_V4):
+    """Encaixa a letra oficial nos tempos medidos. Devolve (linhas, palavras_oficiais)."""
+    linhas_txt = letra_txt.split("\n")
+    todas = " ".join(linhas_txt)
+    trios = C.tempos_palavras(todas, ouvidas)
+    linhas, k = [], 0
+    for ln in linhas_txt:
+        n = len(ln.split())
+        linhas.append([list(x) for x in trios[k:k + n]])
+        k += n
+    pal = [{"w": w, "a": a, "b": b} for w, a, b in trios]
+    return linhas, pal
 TROCA = {"tumca,": "tum-ca-", "tá?": "tá!", "tu?": "tum!", "põe,": "boing,", "põe.": "boing!", "lá.": "lá!",
          "um.": "um!", "vovó.": "vovó!", "dico.": "Dico!", "não.": "não!"}
 
@@ -169,8 +216,24 @@ def balao(base, txt, cx, cy, tam=90, cor=(230, 70, 60), k=1.0):
 # ---------- clipe ----------
 class Clipe:
     def __init__(self, palavras):
-        self.pal = palavras
-        self.linhas = letra(palavras)
+        self.ouvidas = palavras
+        self.linhas, self.pal = alinha(palavras)
+        tp = self.t_pal
+        m = {}
+        m["refrao1"] = tp("dico", 3)
+        m["verso1"] = tp("cabelo", m["refrao1"])
+        m["refrao2"] = tp("dico", tp("bem", m["verso1"]))
+        m["verso2"] = tp("céu", m["refrao2"] + 10) - 1.0
+        m["ponte"] = tp("quem", tp("cantar", m["verso2"] + 5))
+        m["bate"] = tp("bate", m["ponte"])
+        m["pausa"] = m["bate"] + 2.6
+        m["final"] = tp("dico", m["pausa"])
+        m["pula"] = [w["a"] for w in palavras if w["w"].lower().startswith("pula")]
+        m["pergunta"] = [w["a"] for w in palavras if w["w"].lower().startswith("pergunta")]
+        m["gira"] = tp("gira", m["ponte"])
+        m["naonao"] = tp("ainda", m["ponte"])
+        self.marcas = m
+        print("marcas", {k: v for k, v in m.items() if not isinstance(v, list)}, flush=True)
 
     def t_pal(self, texto, depois=0.0):
         for w in self.pal:
@@ -178,10 +241,41 @@ class Clipe:
                 return w["a"]
         return depois
 
+    def gesto(self, t):
+        """Ângulos dos membros conforme o trecho da música."""
+        f = ((t - FASE) / BEAT) % 2.0          # ciclo de 2 batidas
+        ph = math.pi * f
+        sw = math.sin(ph)
+        g = dict(braco_e=-30 - 30 * sw, braco_d=30 - 30 * sw, perna_e=-6 * sw, perna_d=-6 * sw, cabeca=6 * sw)
+        m = self.marcas
+        for tt in m["pula"]:
+            if tt - 0.1 <= t < tt + 1.0:
+                return dict(braco_e=-150, braco_d=150, perna_e=-10, perna_d=10, cabeca=0)
+        for tt in m["pergunta"]:
+            if tt <= t < tt + 2.2:
+                return dict(braco_e=-25, braco_d=140 + 15 * math.sin(t * 9), cabeca=-8)
+        if m["gira"] <= t < m["gira"] + 1.6:
+            return dict(braco_e=-95, braco_d=95, perna_e=-8, perna_d=8)
+        if m["naonao"] <= t < m["naonao"] + 1.4:
+            return dict(braco_e=-60 + 25 * math.sin(t * 20), braco_d=60 - 25 * math.sin(t * 20), cabeca=10 * math.sin(t * 14))
+        if m["bate"] <= t < m["bate"] + 2.4:
+            pal = abs(math.sin(math.pi * ((t - FASE) / BEAT)))
+            return dict(braco_e=-70 - 15 * pal, braco_d=70 + 15 * pal, perna_e=-14 * pal, perna_d=0)
+        if t < m["refrao1"] or m["pausa"] <= t < m["final"]:
+            pal = abs(math.sin(math.pi * ((t - FASE) / BEAT)))   # palmas
+            return dict(braco_e=-55 - 20 * pal, braco_d=55 + 20 * pal, cabeca=4 * sw)
+        if t >= m["final"]:
+            return dict(braco_e=-120 - 35 * sw, braco_d=120 - 35 * sw, perna_e=-8 * sw, perna_d=-8 * sw, cabeca=8 * sw)
+        return g
+
     def dico(self, base, t, cx, by, alt=640, esp=False, extra_pulo=0.0, rot=0, sx=1.0):
-        boca = cantando(self.pal, t)
+        boca = cantando(self.ouvidas, t)
         pisca = (t % 3.7) < 0.12
-        im = boneco("juca", alt, int(round(boca * 4)), pisca, esp)
+        q = int(round(boca * 4))
+        im, (fx, fy) = rig.pose("juca", str(P / "juca_rig_rgba.png"), alt,
+                                rosto_fn=lambda cab, esc: rosto(cab, "dico", q / 4, pisca, esc), **self.gesto(t))
+        if esp:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
         cola(base, im, cx, by - pulo(t, 36) - extra_pulo, squash(t), rot=rot, sx=sx)
 
     def familia(self, base, t, chegada=0.0):
@@ -196,25 +290,27 @@ class Clipe:
 
     def frame(self, t):
         b = Image.new("RGBA", (W, H))
-        if t < 8.4:
+        m = self.marcas
+        self.t_fim = m["final"] + 13.5
+        if t < m["refrao1"] - 0.2:
             self.intro(b, t)
-        elif t < 24.4:
-            self.refrao(b, t, 8.6, "quintal", familia=False)
-        elif t < 38.5:
+        elif t < m["verso1"] - 0.3:
+            self.refrao(b, t, m["refrao1"], "quintal", familia=False)
+        elif t < m["refrao2"] - 0.3:
             self.verso1(b, t)
-        elif t < 55.4:
-            self.refrao(b, t, 39.8, "sala", familia=True)
-        elif t < 69.2:
+        elif t < m["verso2"] - 0.3:
+            self.refrao(b, t, m["refrao2"], "sala", familia=True)
+        elif t < m["ponte"] - 0.3:
             self.verso2(b, t)
-        elif t < 81.3:
+        elif t < m["pausa"]:
             self.ponte(b, t)
-        elif t < 84.6:
+        elif t < m["final"] - 0.2:
             self.pausa(b, t)
-        elif t < 96.5:
+        elif t < self.t_fim:
             self.final(b, t)
         else:
             self.fim(b, t)
-        if t < 96.5:
+        if t < self.t_fim:
             karaoke(b, self.linhas, t)
         return b.convert("RGB")
 
@@ -256,17 +352,16 @@ class Clipe:
 
     def verso1(self, b, t):
         b.paste(fundo("sala"))
-        tc = self.t_pal("cabelo", 24)
-        tb = self.t_pal("põe", 24)
-        tcam = self.t_pal("camisa", 24)
-        tmac = self.t_pal("macacão", 24)
-        tvo = self.t_pal("vovó", 30)
+        m = self.marcas
+        tc = self.t_pal("cabelo", m["verso1"] - 1)
+        tb = tc + 1.2
+        tcam = self.t_pal("camisa", tc)
+        tmac = self.t_pal("macacão", tc)
+        tvo = self.t_pal("vovó", tc)
         if t < tcam:
             # zoom no cabelo de mola
             z = 1 + 0.35 * C.ease_out((t - tc) / 0.8)
-            im = boneco("juca", int(900 * z), int(round(cantando(self.pal, t) * 4)), (t % 3.7) < 0.12)
-            sy = 1 + 0.08 * math.sin((t - tb) * 18) * math.exp(-max(0, t - tb) * 1.5) if t > tb else 1
-            cola(b, im, W / 2, 1080 + 560 * (z - 1) - pulo(t, 20), 1.0)
+            self.dico(b, t, W / 2, 1080 + 560 * (z - 1), int(900 * z))
             for k in range(2):
                 kk = C.back_out((t - tb - k * 0.5) / 0.3)
                 if kk > 0:
@@ -289,10 +384,11 @@ class Clipe:
                     C.texto_c(b, "♥" if False else "<3", (cx + vovo_x) / 2 + 60 * math.sin(k + t * 2), yy, 60, ROSA)
 
     def verso2(self, b, t):
-        tceu = self.t_pal("céu", 55)
-        tvaca = self.t_pal("vaca", 58)
-        tpao = self.t_pal("pão", 63)
-        tvovo = self.t_pal("vovó", 65)
+        v0 = self.marcas["verso2"] - 1
+        tceu = self.t_pal("céu", v0)
+        tvaca = self.t_pal("vaca", v0)
+        tpao = self.t_pal("bolo", v0)
+        tvovo = self.t_pal("vovó", tpao)
         if t < tvaca - 0.4:
             b.paste(fundo("quintal"))
             self.dico(b, t, W / 2, 1000, 640)
@@ -316,10 +412,11 @@ class Clipe:
                 cola(b, boneco("vovo", 560), vx, 1010 - pulo(t, 14))
 
     def ponte(self, b, t):
-        tpula = self.t_pal("pula?", 69)
-        tgira = self.t_pal("gira", 73)
-        tdorm = self.t_pal("dormir", 77)
-        tnao = self.t_pal("ainda", 79)
+        p0 = self.marcas["ponte"] - 1
+        tpula = self.t_pal("pula", p0)
+        tgira = self.t_pal("gira", p0)
+        tdorm = self.t_pal("dormir", p0)
+        tnao = self.t_pal("ainda", p0)
         if t < tdorm - 0.5:
             b.paste(fundo("quintal"))
             estrelas(b, t, 10, 7)
@@ -337,7 +434,7 @@ class Clipe:
             b.paste(fundo("quarto_dico"))
             wig = 12 * math.sin((t - tnao) * 20) if tnao <= t < tnao + 1.2 else 0
             self.dico(b, t, W / 2 + wig, 1010, 640, rot=wig / 3)
-            if t >= tnao:
+            if tnao <= t < tnao + 1.6:
                 balao(b, "Ainda não!", W / 2, 220, 100, AZUL, C.back_out((t - tnao) / 0.3))
 
     def pausa(self, b, t):
@@ -345,7 +442,9 @@ class Clipe:
         escuro = Image.new("RGBA", (W, H), (20, 20, 60, 150))
         b.alpha_composite(escuro)
         self.dico(b, t, W / 2, 1010, 640)
-        for k, (txt, tt) in enumerate([("shhh...", 81.4), ("um", 82.4), ("dois", 83.0), ("três!", 83.6)]):
+        p0 = self.marcas["pausa"]
+        ts = (self.marcas["final"] - p0) / 4.4
+        for k, (txt, tt) in enumerate([("shhh...", p0 + 0.3), ("um", p0 + ts * 1.6), ("dois", p0 + ts * 2.5), ("três!", p0 + ts * 3.4)]):
             kk = C.back_out((t - tt) / 0.3)
             if kk > 0:
                 C.texto_c(b, txt, 400 + k * 380, 260, int(90 * kk), [ROSA, AMARELO, AZUL, VERDE][k], stroke=8,
@@ -354,17 +453,18 @@ class Clipe:
     def final(self, b, t):
         b.paste(fundo("quintal"))
         estrelas(b, t, 24, 11)
-        self.familia(b, t, 84.4)
+        self.familia(b, t, self.marcas["final"] - 0.4)
         self.dico(b, t, W / 2, 1010, 660)
-        if t > 93.5:
-            balao(b, "Tum-ca-tá!", W / 2, 220, 120, (230, 70, 60), C.back_out((t - 93.5) / 0.4))
+        tt = self.t_fim - 2.0
+        if t > tt:
+            balao(b, "Tum-ca-tá!", W / 2, 220, 120, (230, 70, 60), C.back_out((t - tt) / 0.4))
 
     def fim(self, b, t):
         b.paste(fundo("quintal"))
         estrelas(b, t, 30, 13)
-        self.familia(b, t, 84.4)
+        self.familia(b, t, self.marcas["final"] - 0.4)
         self.dico(b, t, W / 2, 1010, 660)
-        k = C.back_out((t - 96.5) / 0.6)
+        k = C.back_out((t - self.t_fim) / 0.6)
         C.texto_c(b, "Turma do Dico", W / 2, 330, int(140 * max(0.05, k)), AMARELO, stroke=12, stroke_cor=(60, 40, 90))
 
 
@@ -393,9 +493,9 @@ def main():
     ini = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
     fim = float(sys.argv[4]) if len(sys.argv) > 4 else None
     carrega(pasta)
-    mp3 = pasta / "dico_tema.mp3"
+    mp3 = pasta / (sys.argv[5] if len(sys.argv) > 5 else "dico_tema.mp3")
     print("fase da batida", acha_batida(mp3), flush=True)
-    pal = json.loads((pasta / "dico_tema_palavras.json").read_text())
+    pal = json.loads((pasta / (mp3.stem + "_palavras.json")).read_text())
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)],
                                capture_output=True, text=True).stdout)
     fim = min(dur, fim or dur)
