@@ -22,6 +22,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p a && gh release download "${{ inputs.tag }}" -p "${{ inputs.arquivo }}" -D a
-          python -m fabrica.palavras "a/${{ inputs.arquivo }}"
-          gh release upload "${{ inputs.tag }}" a/*_palavras.json --clobber
+          mkdir -p a
+          if [ -f "${{ inputs.arquivo }}" ]; then cp "${{ inputs.arquivo }}" a/; else gh release download "${{ inputs.tag }}" -p "${{ inputs.arquivo }}" -D a; fi
+          F=$(basename "${{ inputs.arquivo }}")
+          python -m fabrica.palavras "a/$F"
+          gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" --title "${{ inputs.tag }}" --notes "palavras"
+          gh release upload "${{ inputs.tag }}" a/*_palavras.json "a/$F" --clobber
