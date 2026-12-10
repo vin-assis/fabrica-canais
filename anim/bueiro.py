@@ -63,7 +63,7 @@ def barra(base, cx, cy, comp, ang, cor=FERRO, esp=26):
     d.line((cx - dx, cy - dy, cx + dx, cy + dy), fill=cor, width=esp)
 
 
-def reuleaux(base, cx, cy, larg, rot, cor=FERRO):
+def reuleaux_pts(cx, cy, larg, rot):
     r = larg
     a0 = math.radians(rot)
     vert = [(cx + r / math.sqrt(3) * math.cos(a0 + k * 2 * math.pi / 3),
@@ -74,13 +74,22 @@ def reuleaux(base, cx, cy, larg, rot, cor=FERRO):
         p1, p2 = vert[(k + 1) % 3], vert[(k + 2) % 3]
         a1 = math.atan2(p1[1] - c[1], p1[0] - c[0])
         a2 = math.atan2(p2[1] - c[1], p2[0] - c[0])
-        if a2 < a1:
-            a2 += 2 * math.pi
-        if a2 - a1 > math.pi:
-            a1, a2 = a2, a1 + 2 * math.pi
+        dl = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
         for i in range(21):
-            a = a1 + (a2 - a1) * i / 20
+            a = a1 + dl * i / 20
             pts.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a)))
+    return pts
+
+
+def reuleaux(base, cx, cy, larg, rot, cor=FERRO, topo=None, chao=None):
+    """Triângulo de Reuleaux; com topo, encosta na reta de cima; com chao, apoia no chão."""
+    pts = reuleaux_pts(cx, cy, larg, rot)
+    if topo is not None:
+        dy = topo - min(p[1] for p in pts)
+        pts = [(x, y + dy) for x, y in pts]
+    elif chao is not None:
+        dy = chao - max(p[1] for p in pts)
+        pts = [(x, y + dy) for x, y in pts]
     ImageDraw.Draw(base).polygon(pts, fill=cor, outline=FERRO2)
 
 
@@ -258,7 +267,7 @@ class Video(T.Video):
             d.line((300, cy + larg / 2 + 4, W - 300, cy + larg / 2 + 4), fill=(60, 110, 200), width=10)
             rot = tl * 50
             # centro que mantém a largura entre as duas retas
-            reuleaux(base, cx, cy, larg, rot)
+            reuleaux(base, cx, cy, larg, rot, topo=cy - larg / 2)
             placa(base, "TRIÂNGULO DE REULEAUX", W / 2, 60, 52)
             if tl > 4:
                 placa(base, "LARGURA SEMPRE IGUAL", W / 2, 860, 46, (60, 110, 200))
@@ -266,8 +275,7 @@ class Video(T.Video):
             d.rectangle((0, 820, W, H), fill=(180, 170, 155))
             x = 300 + a10 * 180
             rot = a10 * 90
-            bump = 30 * abs(math.sin(math.radians(rot * 1.5)))
-            reuleaux(base, x, 820 - larg / 2 + 30 - bump, larg * 0.7, rot)
+            reuleaux(base, x, 600, larg * 0.7, rot, chao=820)
             placa(base, "ROLA AOS TRANCOS", W / 2, 60, 52, VERM)
         return base
 
