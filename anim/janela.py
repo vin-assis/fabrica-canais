@@ -411,23 +411,24 @@ HOLD = {"gancho": 0.4, "titulo": 2.6, "comet": 0.5, "pressao": 0.5, "clipe": 0.5
 EXIBE_JANELA = [("mil novecentos e cinquenta e dois", "1952"), ("mil novecentos e cinquenta e quatro", "1954")]
 
 
-def main():
+def main_generico(mod):
+    """Render comum aos vídeos de curiosidade: mod tem Video, HOLD, NOME e EXIBE."""
     import subprocess
     import wave
     pasta, saida = Path(sys.argv[1]), sys.argv[2]
     ini = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
     fim = float(sys.argv[4]) if len(sys.argv) > 4 else None
     T.HOLD.clear()
-    T.HOLD.update(HOLD)
+    T.HOLD.update(mod.HOLD)
     C.carrega(pasta)
-    C.EXIBE[:0] = EXIBE_JANELA
-    nome = "curiosidade_janela"
+    C.EXIBE[:0] = mod.EXIBE
+    nome = mod.NOME
     rot = json.loads((pasta / f"{nome}.json").read_text())
     rel = {r["i"]: r for r in json.loads((pasta / f"{nome}_rel.json").read_text())}
     ouvidas = json.loads((pasta / f"{nome}_palavras.json").read_text())
     voz = C.le_audio(pasta / f"{nome}.mp3")
     segs, dur = T.linha_do_tempo(rot["falas"], rel, voz, ouvidas)
-    v = Video(segs)
+    v = mod.Video(segs)
     fim = min(dur, fim or dur)
     mix = T.mixa(segs, dur, v)
     wav = Path(saida).with_suffix(".wav")
@@ -452,6 +453,14 @@ def main():
     Path(saida).with_suffix(".tempos.json").write_text(json.dumps(
         [{"i": s["i"], "p": s["p"], "texto": s["texto"][:40], "t0": round(s["t0"], 2)} for s in segs],
         ensure_ascii=False))
+
+
+NOME = "curiosidade_janela"
+EXIBE = EXIBE_JANELA
+
+
+def main():
+    main_generico(sys.modules[__name__])
 
 
 if __name__ == "__main__":

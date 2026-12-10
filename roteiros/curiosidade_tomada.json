@@ -1,0 +1,100 @@
+{
+ "titulo": "Por que a tomada brasileira tem três pinos?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Quem viajou pra fora já percebeu: a tomada brasileira é diferente de quase todas as outras. Três furos redondos, dentro de um buraco com seis lados."
+  ],
+  [
+   "NARRADOR",
+   "E tem quem jure que isso foi inventado só pra vender adaptador. Mas a história é outra."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "bagunca"
+  ],
+  [
+   "NARRADOR",
+   "Até uns quinze anos atrás, a casa do brasileiro era uma bagunça. Tinha pino chato, pino redondo, pino chato com redondo, tomada que aceitava tudo e não segurava nada."
+  ],
+  [
+   "NARRADOR",
+   "O plugue ficava frouxo, esquentava, e muita gente encostava o dedo no metal na hora de ligar."
+  ],
+  [
+   "CENA",
+   "norma"
+  ],
+  [
+   "NARRADOR",
+   "Nos anos noventa, uma comissão internacional, a IEC, propôs um modelo de tomada pra ser usado no mundo inteiro. O Brasil pegou essa proposta como base e criou a sua norma, a NBR quatorze mil cento e trinta e seis, em mil novecentos e noventa e oito."
+  ],
+  [
+   "NARRADOR",
+   "Os fabricantes tiveram anos pra se adaptar, e em dois mil e onze o padrão novo ficou obrigatório nas lojas."
+  ],
+  [
+   "CENA",
+   "terra"
+  ],
+  [
+   "NARRADOR",
+   "Agora, os três pinos. Os dois de fora levam a energia. O do meio é o fio terra."
+  ],
+  [
+   "NARRADOR",
+   "Se um fio solta dentro de uma geladeira e encosta na carcaça de metal, a corrente tem um caminho fácil pra ir embora pela terra, em vez de passar pelo corpo de quem encostar nela."
+  ],
+  [
+   "CENA",
+   "poco"
+  ],
+  [
+   "NARRADOR",
+   "E o buraco de seis lados não é enfeite. A tomada fica afundada na parede. Quando o pino encosta no contato, ele já está escondido lá dentro, e o dedo não alcança o metal."
+  ],
+  [
+   "CENA",
+   "grossura"
+  ],
+  [
+   "NARRADOR",
+   "Repara também que tem pino fino e pino grosso. O fino tem quatro milímetros e é pra aparelho de até dez ampères. O grosso tem quatro vírgula oito e é pra até vinte, coisa como micro-ondas e chuveiro de tomada."
+  ],
+  [
+   "NARRADOR",
+   "O plugue grosso não entra na tomada fina. É de propósito: isso impede ligar um aparelho que puxa muita corrente numa fiação que não aguenta."
+  ],
+  [
+   "CENA",
+   "adaptador"
+  ],
+  [
+   "NARRADOR",
+   "E é aí que mora o perigo do adaptador. Ele força o plugue grosso na tomada fina e engana exatamente a proteção que a norma criou. Resultado: tomada esquentando e derretendo."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, a tomada de três pinos pode ser chata na hora de viajar, mas cada detalhe dela tem um motivo: o terra, o buraco fundo e os dois tamanhos de pino."
+  ],
+  [
+   "TELA",
+   "Que coisa da sua casa você quer ver explicada?"
+  ]
+ ]
+}
