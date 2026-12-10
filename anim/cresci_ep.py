@@ -742,35 +742,40 @@ def sfx_notif():
 
 
 def trilha(dur):
-    """Loop lo-fi simples: acordes Am7 Dm7 G7 Cmaj7, 84 bpm, sintetizado aqui (sem licença de terceiros)."""
+    """Loop lo-fi sintetizado aqui (sem licença de terceiros), 84 bpm, Am7 Dm7 G7 Cmaj7.
+    Notas dedilhadas que somem rápido (nota sustentada na faixa da voz soa como outra pessoa cantando por baixo)
+    e baixo uma oitava abaixo. Sem chimbal de ruído branco, que virava chiado."""
     bpm = 84
     beat = 60 / bpm
     n = int(dur * SR)
     out = np.zeros(n)
     acordes = [[57, 60, 64, 67], [50, 57, 60, 65], [55, 59, 62, 65], [48, 55, 59, 64]]
     comp = 4 * beat
-    t = np.arange(int(comp * SR)) / SR
+
+    def nota(m, d, decai, g):
+        t = np.arange(int(d * SR)) / SR
+        f = 440 * 2 ** ((m - 69) / 12)
+        x = (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t)) * np.exp(-t * decai)
+        return g * x * np.minimum(1, t / 0.01)
+
+    def poe(x, t0):
+        a = int(t0 * SR)
+        if a < n:
+            b = min(n, a + len(x))
+            out[a:b] += x[:b - a]
+
     for c in range(int(dur / comp) + 1):
         notas = acordes[c % 4]
-        x = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * t) * 0.06 for m in notas)
-        x *= np.minimum(1, t / 0.4) * np.exp(-t * 0.25)
-        a = int(c * comp * SR)
-        b = min(n, a + len(x))
-        if a < n:
-            out[a:b] += x[:b - a]
-    # batida leve
+        t0 = c * comp
+        poe(nota(notas[0] - 24, comp, 1.2, 0.10), t0)              # baixo
+        for k in range(8):                                          # arpejo em colcheias, uma oitava acima
+            poe(nota(notas[k % 4] + 12, 0.6, 7.0, 0.035), t0 + k * beat / 2)
     kick_t = np.arange(int(0.25 * SR)) / SR
-    kick = 0.5 * np.sin(2 * np.pi * (50 + 60 * np.exp(-kick_t * 30)) * kick_t) * np.exp(-kick_t * 12)
-    rng = np.random.default_rng(3)
-    hat = rng.standard_normal(int(0.05 * SR)) * np.exp(-np.arange(int(0.05 * SR)) / SR * 80) * 0.06
+    kick = 0.35 * np.sin(2 * np.pi * (50 + 60 * np.exp(-kick_t * 30)) * kick_t) * np.exp(-kick_t * 12)
     k = 0
     while k * beat < dur:
-        a = int(k * beat * SR)
         if k % 2 == 0:
-            out[a:a + len(kick)] += kick[:max(0, min(len(kick), n - a))]
-        a2 = int((k + 0.5) * beat * SR)
-        if a2 < n:
-            out[a2:a2 + len(hat)] += hat[:max(0, min(len(hat), n - a2))]
+            poe(kick, k * beat)
         k += 1
     return out
 

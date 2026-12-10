@@ -630,8 +630,9 @@ def mixa(segs, dur, v):
     m = np.zeros(n)
     m[:len(mus)] = mus
     envv = np.convolve(np.abs(voz), np.ones(SR // 5) / (SR // 5), "same")
-    duck = 1 - 0.6 * np.clip(envv / 0.03, 0, 1)
-    return voz + 0.9 * fx + 0.5 * m * duck
+    duck = 1 - 0.75 * np.clip(envv / 0.03, 0, 1)
+    duck = np.convolve(duck, np.ones(SR // 10) / (SR // 10), "same")  # sem bombear
+    return voz + 0.6 * fx + 0.45 * m * duck
 
 
 def main():
