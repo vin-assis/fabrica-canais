@@ -124,17 +124,29 @@ def _transcreve(path):
 
 
 def _corta_repeticao(texto, palavras):
-    """A voz às vezes lê a frase duas vezes. Devolve o segundo em que a repetição começa, ou None."""
-    alvo = _norm(texto)[:3]
-    n = len(_norm(texto))
+    """A voz às vezes lê de novo um trecho (a frase toda ou só o fim dela).
+    Procura um trecho de 4+ palavras repetido logo em seguida, que não se repete no texto original.
+    Devolve (inicio, fim) em segundos do trecho a remover, ou None."""
     toks = []
-    for k, (w, a) in enumerate(palavras):
+    for w, a in palavras:
         for tk in _norm(w):
             toks.append((tk, a))
-    for j in range(max(2, n // 2), len(toks) - 2):
-        if [toks[j + m][0] for m in range(3)] == alvo:
-            return max(0.0, toks[j][1] - 0.12)
-    return None
+    orig = _norm(texto)
+    so = [t for t, _ in toks]
+    melhor = None
+    for L in range(min(len(so) // 2, 40), 3, -1):
+        for i in range(0, len(so) - 2 * L + 1):
+            if so[i:i + L] == so[i + L:i + 2 * L]:
+                trecho = so[i:i + L]
+                no_texto = any(orig[k:k + 2 * L] == trecho + trecho for k in range(len(orig)))
+                if not no_texto:
+                    ini = max(0.0, toks[i + L][1] - 0.12)
+                    fim = toks[i + 2 * L][1] - 0.12 if i + 2 * L < len(toks) else None
+                    melhor = (ini, fim)
+                    break
+        if melhor:
+            break
+    return melhor
 
 
 def _num_por_extenso(t):
@@ -190,14 +202,15 @@ def fala(texto, voz, personagem, out, tentativas=4, nota_min=0.9):
         _salva_wav(pcm, out)
         ouvido, idioma, prob, palavras = _transcreve(out)
         nota, faltando = confere(texto, ouvido)
-        if nota < nota_min and len(_norm(ouvido)) >= 1.6 * len(_norm(texto)):
+        if len(_norm(ouvido)) > len(_norm(texto)) + 3:
             corte = _corta_repeticao(texto, palavras)
             if corte:
-                pcm = pcm[:int(corte * RATE) * 2]
+                ini, fim = corte
+                pcm = pcm[:int(ini * RATE) * 2] + (pcm[int(fim * RATE) * 2:] if fim else b"")
                 _salva_wav(pcm, out)
                 ouvido, idioma, prob, palavras = _transcreve(out)
                 nota, faltando = confere(texto, ouvido)
-                print(f"  repetição cortada em {corte:.2f} s", flush=True)
+                print(f"  repetição cortada {corte}", flush=True)
         if idioma != "pt" and len(pcm) / 2 / RATE > 2.0:  # em fala de 1 s a detecção de idioma erra
             nota = 0.0
         res = {"texto": texto, "ouvido": ouvido.strip(), "nota": nota, "faltando": faltando,
