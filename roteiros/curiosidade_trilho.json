@@ -1,0 +1,96 @@
+{
+ "titulo": "Por que os trilhos de trem ficam sobre pedras?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Repara numa linha de trem. Embaixo dos trilhos sempre tem um monte de pedra solta. Não é sobra de obra. Sem essas pedras, o trem não passaria."
+  ],
+  [
+   "NARRADOR",
+   "Cada pedrinha ali tem pelo menos quatro trabalhos diferentes."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "camadas"
+  ],
+  [
+   "NARRADOR",
+   "Primeiro, o desenho da via. Em cima vai o trilho de aço. O trilho fica preso nos dormentes, aquelas peças atravessadas de madeira ou concreto. E os dormentes ficam deitados nessa cama de pedra, que se chama lastro."
+  ],
+  [
+   "CENA",
+   "peso"
+  ],
+  [
+   "NARRADOR",
+   "Trabalho número um: espalhar o peso. Um trem carregado pesa milhares de toneladas, e esse peso chega no trilho por pontinhos pequenos, onde a roda encosta."
+  ],
+  [
+   "NARRADOR",
+   "O trilho passa a força pros dormentes, os dormentes passam pro lastro, e as pedras vão abrindo essa força numa área cada vez maior, até o chão aguentar."
+  ],
+  [
+   "CENA",
+   "agua"
+  ],
+  [
+   "NARRADOR",
+   "Trabalho número dois: deixar a água ir embora. Entre as pedras sobra muito espaço vazio. A chuva escorre por ali, e o chão embaixo não vira lama."
+  ],
+  [
+   "CENA",
+   "trava"
+  ],
+  [
+   "NARRADOR",
+   "Trabalho número três: travar os dormentes. As pedras do lastro são de brita, com pontas e quinas, e não redondinhas. Elas se encaixam umas nas outras e seguram o dormente pra ele não escorregar quando o trem freia ou faz curva."
+  ],
+  [
+   "CENA",
+   "vibra"
+  ],
+  [
+   "NARRADOR",
+   "Trabalho número quatro: amortecer. As pedras se mexem um tiquinho e absorvem parte da vibração e do barulho. E ainda dificultam o mato de crescer no meio da linha."
+  ],
+  [
+   "CENA",
+   "ajuste"
+  ],
+  [
+   "NARRADOR",
+   "Tem mais uma vantagem: com o tempo, a linha afunda e entorta um pouco. Como as pedras são soltas, uma máquina consegue levantar o trilho e socar pedra embaixo pra deixar tudo no nível de novo."
+  ],
+  [
+   "CENA",
+   "laje"
+  ],
+  [
+   "NARRADOR",
+   "Em alguns metrôs e linhas de alta velocidade, os trilhos ficam presos numa laje de concreto, sem pedra. Mas isso custa bem mais caro pra construir. Por isso, na maior parte das ferrovias, as pedras continuam lá."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, aquelas pedras na linha do trem espalham o peso, escoam a chuva, travam os dormentes e seguram a vibração. Pedra solta, mas nada ali está por acaso."
+  ],
+  [
+   "TELA",
+   "Que coisa de trem você quer ver explicada?"
+  ]
+ ]
+}

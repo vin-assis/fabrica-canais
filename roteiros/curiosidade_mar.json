@@ -1,0 +1,92 @@
+{
+ "titulo": "Por que o mar é salgado?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "A água da chuva é doce. Os rios que descem pro mar são de água doce. Então por que o mar é salgado?"
+  ],
+  [
+   "NARRADOR",
+   "A resposta está nas pedras, e numa viagem que leva milhões de anos."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "chuva"
+  ],
+  [
+   "NARRADOR",
+   "A chuva não é água pura. Quando cai, ela mistura um pouco de gás carbônico do ar e fica levemente ácida. Bem de leve, nada que faça mal pra gente."
+  ],
+  [
+   "NARRADOR",
+   "Mas essa chuva cai em cima das rochas a vida inteira. E aos pouquinhos ela vai dissolvendo minerais das pedras, como sódio, cálcio e potássio."
+  ],
+  [
+   "CENA",
+   "rio"
+  ],
+  [
+   "NARRADOR",
+   "Essa água escorre pros rios, e os rios levam esses minerais dissolvidos até o mar. É tão pouco que, no rio, nem dá pra sentir o gosto."
+  ],
+  [
+   "CENA",
+   "evapora"
+  ],
+  [
+   "NARRADOR",
+   "Só que no mar acontece uma coisa que não acontece no rio. O sol evapora a água, a água vira nuvem e volta como chuva. Mas o sal não evapora. Ele fica."
+  ],
+  [
+   "NARRADOR",
+   "Então o rio continua trazendo um pouquinho de sal, a água vai embora, e o sal se acumula. Faça isso por milhões de anos e você tem o oceano."
+  ],
+  [
+   "CENA",
+   "fundo"
+  ],
+  [
+   "NARRADOR",
+   "E não vem só dos rios. No fundo do mar existem fontes quentes e vulcões que soltam gases e minerais direto na água. O cloro, que junto com o sódio forma o sal de cozinha, vem muito dessas fontes."
+  ],
+  [
+   "CENA",
+   "quanto"
+  ],
+  [
+   "NARRADOR",
+   "Quanto sal tem? Em média, uns trinta e cinco gramas por litro. Se toda a água do mar secasse, o sal que sobrasse cobriria os continentes com uma camada da altura de um prédio."
+  ],
+  [
+   "CENA",
+   "morto"
+  ],
+  [
+   "NARRADOR",
+   "E tem lugar mais salgado ainda. O Mar Morto é um lago sem saída: a água só entra e evapora. Por isso ele é tão salgado que a pessoa boia sem esforço."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, o mar é salgado porque a chuva lava as pedras, os rios levam o sal, e o sol tira a água e deixa o sal pra trás. Uma conta que vem sendo feita há bilhões de anos."
+  ],
+  [
+   "TELA",
+   "Que coisa da natureza você quer ver explicada?"
+  ]
+ ]
+}
