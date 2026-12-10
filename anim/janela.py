@@ -259,8 +259,8 @@ class Video(T.Video):
             alt = C.ease_out(C.clamp(a5 / 4.0))
         y = 920 - 760 * alt
         d.polygon([(165, y), (215, y - 22), (215, y + 22)], fill=AMARELO)
-        C.texto_c(base, "11 km", 260, 160, 44, C.BRANCO, extra=False)
-        C.texto_c(base, "chão", 260, 925, 44, C.BRANCO, extra=False)
+        C.texto_c(base, "11 km", 300, 160, 44, C.BRANCO, extra=False)
+        C.texto_c(base, "chão", 300, 925, 44, C.BRANCO, extra=False)
         # corte da fuselagem
         infla = alt if a6 > 0 else 0.0
         cx, cy = W / 2 + 80, H / 2 + 20
@@ -277,7 +277,7 @@ class Video(T.Video):
                 x1, y1 = cx + (r - 60) * math.cos(a), cy + (r - 60) * math.sin(a)
                 x2, y2 = cx + (r + 70 + 40 * infla) * math.cos(a), cy + (r + 70 + 40 * infla) * math.sin(a)
                 seta(d, x1, y1, x2, y2, AMARELO, 8)
-            placa(base, "AR BOMBEADO PRA DENTRO", cx, 60 if a7 <= 0 else 960, 46)
+            placa(base, "AR BOMBEADO PRA DENTRO", cx, 60 if a7 <= 0 else 860, 46)
         elif a6 <= 0 and alt > 0.6:
             placa(base, "LÁ FORA: AR RAREFEITO", cx, 60, 48, C.BRANCO)
         return base
@@ -302,7 +302,7 @@ class Video(T.Video):
             pts = [(W / 2 - comp / 2 + i * comp / 12, H / 2 + 20 * math.sin(i * 1.7)) for i in range(13)]
             d.line(pts, fill=(40, 40, 46), width=6)
             placa(base, f"CICLO {int(1 + a9 * 400)}", W / 2, 80, 56)
-            placa(base, "TRINCA", W / 2, 900, 46, VERM)
+            placa(base, "TRINCA", W / 2, 600, 46, VERM)
         return base
 
     def c_tanque(self, t, tl):
@@ -360,7 +360,7 @@ class Video(T.Video):
             C.texto_c(base, "REDONDO", W / 2 - 460, 150, 60, (60, 110, 200))
             C.texto_c(base, "CANTO RETO", W / 2 + 460, 150, 60, VERM)
             if a13 > 5.5:
-                placa(base, "A TRINCA NASCE AQUI", W / 2 + 460, 930, 46, VERM)
+                placa(base, "A TRINCA NASCE AQUI", W / 2 + 460, 860, 46, VERM)
         return base
 
     def c_hoje(self, t, tl):

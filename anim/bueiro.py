@@ -181,7 +181,7 @@ class Video(T.Video):
             d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=AMARELO)
         placa(base, "MESMA LARGURA EM QUALQUER DIREÇÃO", W / 2, 60, 46)
         if tl > 6:
-            placa(base, "SEMPRE MAIOR QUE O BURACO", W / 2, 940, 46, C.BRANCO)
+            placa(base, "SEMPRE MAIOR QUE O BURACO", W / 2, 860, 46, C.BRANCO)
         return base
 
     def c_rolar(self, t, tl):
@@ -261,7 +261,7 @@ class Video(T.Video):
             reuleaux(base, cx, cy, larg, rot)
             placa(base, "TRIÂNGULO DE REULEAUX", W / 2, 60, 52)
             if tl > 4:
-                placa(base, "LARGURA SEMPRE IGUAL", W / 2, 960, 46, (60, 110, 200))
+                placa(base, "LARGURA SEMPRE IGUAL", W / 2, 860, 46, (60, 110, 200))
         else:
             d.rectangle((0, 820, W, H), fill=(180, 170, 155))
             x = 300 + a10 * 180
