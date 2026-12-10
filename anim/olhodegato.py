@@ -434,7 +434,7 @@ class Video(T.Video):
         for xx in (mv - 200, mv + 500):
             xx = (xx % (W + 400)) - 200
             d.rounded_rectangle((xx, y1 - 110, xx + 180, y1 - 40), 18, fill=(40, 90, 170))
-            d.rounded_rectangle((xx + 300, y1 + 40, xx + 480, y1 + 110), 18, fill=(160, 60, 60))
+            d.rounded_rectangle((xx + 300, y1 + 40, xx + 480, y1 + 110), 18, fill=(40, 90, 170))
             d.rounded_rectangle((xx, y2 - 110, xx + 180, y2 - 40), 18, fill=(40, 90, 170))
             xr = W - xx - 200
             d.rounded_rectangle((xr, y2 + 40, xr + 180, y2 + 110), 18, fill=(160, 60, 60))

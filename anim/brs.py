@@ -152,7 +152,7 @@ def tracado(nome, n=160):
 TRAC = {k: tracado(k) for k in ROD}
 
 
-def estrada(base, cam, nome, frac=1.0, larg=9, alpha=1.0, rotulo=True, lado=1):
+def estrada(base, cam, nome, frac=1.0, larg=9, alpha=1.0, rotulo=True, lado=1, no_fim=False):
     frac = C.clamp(frac)
     if frac <= 0:
         return
@@ -170,16 +170,18 @@ def estrada(base, cam, nome, frac=1.0, larg=9, alpha=1.0, rotulo=True, lado=1):
                   fill=(20, 20, 20, a))
     base.alpha_composite(lay)
     if rotulo and frac > 0.25 and alpha > 0.3:
-        q = tp[-1] if frac < 1 else tp[len(tp) // 2]
-        escudo(base, "BR-" + nome, q[0] + 14 * lado, q[1] - 26, cor, 30, alpha)
+        q = tp[-1] if (frac < 1 or no_fim) else tp[len(tp) // 2]
+        escudo(base, "BR-" + nome, q[0] + 14 * lado, q[1] - 26, cor, 30, alpha, direita=lado < 0)
 
 
-def escudo(base, txt, x, y, cor, tam=30, alpha=1.0, centro=False):
+def escudo(base, txt, x, y, cor, tam=30, alpha=1.0, centro=False, direita=False):
     f = C.fonte(tam, True)
     d0 = ImageDraw.Draw(base)
     lw = d0.textlength(txt, font=f)
     if centro:
         x -= lw / 2 + 12
+    elif direita:
+        x -= lw + 24
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     a = int(255 * alpha)
@@ -305,7 +307,8 @@ class Video(T.Video):
                 foco = (n in ("010", "040")) and a7 > 0
                 apagada = a7 > 0 and not foco
                 estrada(base, cam, n, 1.0, alpha=0.35 if apagada else 1.0,
-                        rotulo=(a6 > 0.5 + 0.4 * i) and (not apagada))
+                        rotulo=(a6 > 0.5 + 0.4 * i) and (not apagada), no_fim=True,
+                        lado=-1 if n in ("050", "060", "070", "080") else 1)
         ponto(base, cam, "Brasília", cor=AMARELO, r=12)
         if a7 > 0:
             ponto(base, cam, "Belém")
