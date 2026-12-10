@@ -1,0 +1,33 @@
+{
+  "titulo": "Como a lombada eletrônica sabe a sua velocidade (e por que ela é brasileira)",
+  "vozes": {"NARRADOR": "Charon"},
+  "falas": [
+    ["CENA", "gancho"],
+    ["NARRADOR", "Você passa pela lombada eletrônica e, em menos de um segundo, ela já mostra a sua velocidade no painel. Ela não tem radar apontado pra você, nem ninguém lá dentro."],
+    ["NARRADOR", "E tem mais: essa máquina foi inventada aqui no Brasil, em Curitiba."],
+    ["CENA", "titulo"],
+    ["CENA", "fisica"],
+    ["NARRADOR", "Antes dela, o jeito de fazer o motorista ir devagar era a lombada de verdade, o quebra-molas."],
+    ["NARRADOR", "Só que o quebra-molas tem defeito. Quem não vê, passa voando e se machuca. Quem vê, freia em cima, e o carro de trás bate. E ele obriga todo mundo a parar, até quem já estava devagar."],
+    ["CENA", "ideia"],
+    ["NARRADOR", "A história contada pela empresa que criou a lombada eletrônica, a Perkons, de Curitiba, é que os próprios fundadores quase sofreram um acidente por causa de um quebra-molas."],
+    ["NARRADOR", "Daí veio a pergunta: e se, em vez de um obstáculo no asfalto, a rua só mostrasse a velocidade pro motorista, na hora?"],
+    ["CENA", "lacos"],
+    ["NARRADOR", "O segredo fica embaixo do asfalto. Lá tem duas espiras de fio enterradas, uma depois da outra, a uma distância que a máquina conhece certinho."],
+    ["NARRADOR", "Quando passa uma massa de metal grande, como um carro, por cima da espira, ela percebe. É o mesmo princípio de um detector de metal."],
+    ["NARRADOR", "Então a máquina marca a hora em que o carro passou pela primeira espira, e a hora em que passou pela segunda."],
+    ["CENA", "conta"],
+    ["NARRADOR", "Aí é só uma conta de escola: velocidade é distância dividida pelo tempo."],
+    ["NARRADOR", "Por exemplo: se as espiras estão a três metros uma da outra e o carro levou um quinto de segundo pra ir de uma até a outra, ele está a quinze metros por segundo. Isso dá cinquenta e quatro quilômetros por hora."],
+    ["NARRADOR", "A máquina faz essa conta em milésimos de segundo e mostra no painel. Hoje, alguns aparelhos usam laser ou ondas de rádio no lugar das espiras, mas a ideia é parecida."],
+    ["CENA", "tolerancia"],
+    ["NARRADOR", "E tem uma regra que muita gente não conhece. Pelas normas do Contran, em velocidades até cem quilômetros por hora, a fiscalização desconta sete quilômetros por hora do que foi medido, como margem de erro."],
+    ["NARRADOR", "Mas cuidado: isso não é licença pra correr. Passou do limite depois do desconto, é multa."],
+    ["CENA", "primeira"],
+    ["NARRADOR", "A primeira lombada eletrônica foi ligada em vinte de agosto de mil novecentos e noventa e dois, em Curitiba, na frente de uma escola municipal, a Francisco Derosso."],
+    ["NARRADOR", "Ela foi desenvolvida junto com o instituto de planejamento da cidade. E, segundo a empresa, a primeira unidade continua funcionando até hoje."],
+    ["CENA", "final"],
+    ["NARRADOR", "Então, da próxima vez que o painel piscar a sua velocidade, lembra: são dois fios embaixo do asfalto, um relógio muito preciso e uma conta que você aprendeu na escola."],
+    ["TELA", "Que coisa do trânsito você quer ver explicada?"]
+  ]
+}
