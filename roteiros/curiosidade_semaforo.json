@@ -1,0 +1,33 @@
+{
+  "titulo": "Por que o semáforo é vermelho, amarelo e verde (e o primeiro explodiu)",
+  "vozes": {"NARRADOR": "Charon"},
+  "falas": [
+    ["CENA", "gancho"],
+    ["NARRADOR", "Vermelho para, verde segue, amarelo atenção. Parece óbvio. Mas por muito tempo o sinal de pode seguir não era verde. Era branco."],
+    ["NARRADOR", "E o primeiro semáforo do mundo funcionava a gás. Ele explodiu."],
+    ["CENA", "titulo"],
+    ["CENA", "trem"],
+    ["NARRADOR", "A história começa nos trilhos. No século dezenove, as ferrovias inglesas já usavam lampiões coloridos pra falar com o maquinista à noite."],
+    ["NARRADOR", "Vermelho era perigo, porque o vermelho é a cor de alerta há muito tempo. Verde era atenção. E branco, a luz sem filtro nenhum, era pode seguir."],
+    ["CENA", "branco"],
+    ["NARRADOR", "Parece lógico, mas tinha um problema grave. Se o vidro vermelho de um lampião quebrasse ou caísse, sobrava só a luz branca."],
+    ["NARRADOR", "E o maquinista via branco, achava que estava liberado, e seguia direto pro perigo. Isso causou acidentes."],
+    ["NARRADOR", "Por isso as ferrovias mudaram: o verde passou a ser pode seguir, e entrou uma terceira cor pra atenção, bem diferente das outras duas: o amarelo."],
+    ["CENA", "londres"],
+    ["NARRADOR", "Agora, a rua. Em dezembro de mil oitocentos e sessenta e oito, Londres ganhou o primeiro semáforo, na frente do Parlamento."],
+    ["NARRADOR", "Quem teve a ideia foi um gerente de ferrovia, John Peake Knight. Ele copiou o sinal dos trens: braços que subiam e desciam de dia, e um lampião a gás, vermelho e verde, à noite."],
+    ["NARRADOR", "Quem mexia era um policial, na mão. Só que gás e fogo não combinam: poucas semanas depois, o lampião explodiu e machucou o policial que operava o sinal."],
+    ["CENA", "eletrico"],
+    ["NARRADOR", "A ideia ficou esquecida por décadas, até chegar a eletricidade. Em cinco de agosto de mil novecentos e catorze, Cleveland, nos Estados Unidos, ligou o primeiro semáforo elétrico, com projeto de James Hoge."],
+    ["NARRADOR", "Ele tinha só duas cores: vermelho e verde."],
+    ["CENA", "potts"],
+    ["NARRADOR", "Quem colocou o amarelo no meio foi um policial de Detroit, William Potts, em mil novecentos e vinte. Ele montou um sinal de três cores, virado pras quatro direções do cruzamento."],
+    ["NARRADOR", "O amarelo avisava que a cor ia mudar. Assim o motorista não era pego de surpresa pelo vermelho no meio do cruzamento."],
+    ["CENA", "morgan"],
+    ["NARRADOR", "E tem mais um nome nessa história. Garrett Morgan, um inventor negro de Cleveland, viu um acidente feio num cruzamento e criou um sinal em forma de T com uma posição de parar tudo."],
+    ["NARRADOR", "Ele patenteou em mil novecentos e vinte e três, e a patente foi comprada pela General Electric."],
+    ["CENA", "final"],
+    ["NARRADOR", "Então, da próxima vez que o sinal fechar: o vermelho veio dos trens, o verde ganhou o lugar do branco depois de muito acidente, e o amarelo foi a ideia de um policial que queria evitar sustos."],
+    ["TELA", "Qual coisa do trânsito você quer ver explicada?"]
+  ]
+}
