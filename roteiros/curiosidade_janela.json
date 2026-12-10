@@ -1,0 +1,116 @@
+{
+ "titulo": "Por que a janela do avião é redonda?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Repara na janela do avião. Ela nunca é quadrada. Os cantos são sempre bem arredondados, quase uma elipse."
+  ],
+  [
+   "NARRADOR",
+   "E isso não é questão de estilo. Essa forma foi aprendida do jeito mais caro possível: com aviões que se partiram no ar."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "comet"
+  ],
+  [
+   "NARRADOR",
+   "Em mil novecentos e cinquenta e dois, começou a voar o de Havilland Comet, o primeiro avião a jato de passageiros do mundo. Era inglês, rápido, silencioso, e tinha janelas quase quadradas, como as de uma casa."
+  ],
+  [
+   "NARRADOR",
+   "Em janeiro de mil novecentos e cinquenta e quatro, um Comet que tinha saído de Roma se partiu no ar perto da ilha de Elba. Três meses depois, outro caiu perto de Nápoles."
+  ],
+  [
+   "NARRADOR",
+   "Ninguém sabia o porquê. Todos os Comets foram proibidos de voar."
+  ],
+  [
+   "CENA",
+   "pressao"
+  ],
+  [
+   "NARRADOR",
+   "Pra entender o que aconteceu, pensa no que o avião faz a cada voo. Lá em cima, o ar é tão rarefeito que ninguém conseguiria respirar direito."
+  ],
+  [
+   "NARRADOR",
+   "Então a cabine é pressurizada: o avião bombeia ar pra dentro, e a fuselagem estica um pouquinho, como uma bexiga. Quando ele pousa, ela volta ao normal."
+  ],
+  [
+   "NARRADOR",
+   "Infla, desinfla. Um voo, um ciclo. Milhares de vezes."
+  ],
+  [
+   "CENA",
+   "clipe"
+  ],
+  [
+   "NARRADOR",
+   "E aí entra a fadiga do metal. Sabe quando você dobra um clipe pra frente e pra trás? Ele não quebra na primeira vez. Ele quebra lá pela vigésima, sem avisar."
+  ],
+  [
+   "NARRADOR",
+   "O metal do avião faz a mesma coisa. Cada ciclo abre uma trinca microscópica um pouquinho mais."
+  ],
+  [
+   "CENA",
+   "tanque"
+  ],
+  [
+   "NARRADOR",
+   "Os investigadores fizeram uma coisa genial: colocaram um Comet inteiro dentro de um tanque gigante de água, e encheram e esvaziaram a cabine de novo e de novo, simulando voos."
+  ],
+  [
+   "NARRADOR",
+   "Depois de pouco mais de três mil ciclos, a fuselagem rasgou. E a trinca tinha começado num lugar bem específico: o canto de uma abertura quase quadrada."
+  ],
+  [
+   "CENA",
+   "cantos"
+  ],
+  [
+   "NARRADOR",
+   "O motivo é o jeito como a força se espalha no metal. Imagina a força como água correndo em volta de uma pedra."
+  ],
+  [
+   "NARRADOR",
+   "Num buraco redondo, ela contorna suave. Num canto reto, ela se espreme toda num ponto só. É ali que o metal sofre mais, e é ali que a trinca nasce."
+  ],
+  [
+   "CENA",
+   "hoje"
+  ],
+  [
+   "NARRADOR",
+   "Depois do Comet, os aviões passaram a ter janelas com cantos bem arredondados, e a fuselagem passou a ser testada contra a fadiga antes do avião ir pro ar."
+  ],
+  [
+   "NARRADOR",
+   "E não é só a janela. Repara que a própria fuselagem é um tubo redondo. Pelo mesmo motivo: o redondo divide a pressão por igual."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, da próxima vez que você olhar pela janelinha do avião: aquele canto arredondado é uma lição de engenharia que custou caro, e que hoje deixa cada voo muito mais seguro."
+  ],
+  [
+   "TELA",
+   "Que coisa do avião você quer ver explicada?"
+  ]
+ ]
+}
