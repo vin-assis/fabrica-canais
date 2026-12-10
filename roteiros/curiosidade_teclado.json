@@ -1,0 +1,116 @@
+{
+ "titulo": "Por que o teclado é QWERTY?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Olha o teclado do seu celular. Q, W, E, R, T, Y. Por que as letras estão nessa ordem tão esquisita, e não de A a Z?"
+  ],
+  [
+   "NARRADOR",
+   "A resposta tem mais de cento e cinquenta anos, e começa numa máquina de escrever."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "sholes"
+  ],
+  [
+   "NARRADOR",
+   "Nos anos mil oitocentos e sessenta, em Milwaukee, nos Estados Unidos, um jornalista e inventor chamado Christopher Sholes construiu uma das primeiras máquinas de escrever. E o primeiro teclado dela era parecido com um piano, com as letras em ordem alfabética."
+  ],
+  [
+   "CENA",
+   "hastes"
+  ],
+  [
+   "NARRADOR",
+   "Dentro da máquina, cada tecla empurrava uma haste de metal com uma letra na ponta, que batia no papel. As hastes ficavam todas em roda, e voltavam pro lugar devagar."
+  ],
+  [
+   "NARRADOR",
+   "Se você apertasse duas letras vizinhas rápido demais, as hastes se encontravam no meio do caminho e travavam."
+  ],
+  [
+   "CENA",
+   "separar"
+  ],
+  [
+   "NARRADOR",
+   "A explicação mais conhecida é que Sholes foi trocando as letras de lugar pra separar os pares mais comuns do inglês, como o T e o H, e assim evitar o enrosco."
+  ],
+  [
+   "NARRADOR",
+   "Mas não é tão simples. O E e o R, que aparecem juntos o tempo todo em inglês, ficaram lado a lado. Por isso tem pesquisador que defende outra história."
+  ],
+  [
+   "CENA",
+   "telegrafo"
+  ],
+  [
+   "NARRADOR",
+   "Dois pesquisadores japoneses estudaram os documentos da época e mostraram que os primeiros clientes da máquina eram operadores de telégrafo. E o teclado foi mudando aos poucos pra ficar mais prático pra quem transcrevia código Morse."
+  ],
+  [
+   "NARRADOR",
+   "Ou seja: provavelmente não foi uma decisão só, foi um teclado ajustado durante anos, por vários motivos."
+  ],
+  [
+   "CENA",
+   "remington"
+  ],
+  [
+   "NARRADOR",
+   "Em mil oitocentos e setenta e três, Sholes vendeu a ideia pra Remington, uma fábrica de armas, que começou a vender a máquina no ano seguinte já com o teclado QWERTY."
+  ],
+  [
+   "NARRADOR",
+   "A Remington também dava curso de datilografia. Quem aprendia nesse teclado não queria trocar, e as empresas compravam a máquina que os funcionários já sabiam usar."
+  ],
+  [
+   "CENA",
+   "padrao"
+  ],
+  [
+   "NARRADOR",
+   "Em mil oitocentos e noventa e três, as maiores fábricas de máquina de escrever se juntaram numa empresa só, e o QWERTY virou o padrão de vez."
+  ],
+  [
+   "CENA",
+   "dvorak"
+  ],
+  [
+   "NARRADOR",
+   "Depois vieram teclados pensados pra digitar mais rápido, como o Dvorak, criado nos anos trinta. Mas aí já era tarde: todo mundo tinha aprendido no QWERTY, e trocar sairia caro demais."
+  ],
+  [
+   "CENA",
+   "hoje"
+  ],
+  [
+   "NARRADOR",
+   "Hoje não tem mais haste nenhuma pra travar, nem no computador, nem no celular. E mesmo assim a ordem continua a mesma. No Brasil, a gente só ganhou uma tecla a mais: o Ç."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, o teclado que você usa hoje é uma herança de uma máquina de metal do século dezenove. A gente não usa o QWERTY porque é o melhor. Usa porque todo mundo já aprendeu assim."
+  ],
+  [
+   "TELA",
+   "Que coisa do dia a dia você quer ver explicada?"
+  ]
+ ]
+}
