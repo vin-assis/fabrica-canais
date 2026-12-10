@@ -1,0 +1,96 @@
+{
+ "titulo": "Por que a tampa de bueiro é redonda?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Olha pro chão da rua. A tampa de bueiro quase sempre é redonda. E isso não é coincidência nem gosto da prefeitura."
+  ],
+  [
+   "NARRADOR",
+   "Se ela fosse quadrada, ia ter um jeito bem simples de ela cair dentro do buraco."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "diagonal"
+  ],
+  [
+   "NARRADOR",
+   "Pega uma tampa quadrada. O lado dela é menor que a diagonal do buraco. Então, se alguém levantar a tampa e virar de lado, ela passa direitinho pela diagonal e despenca lá embaixo."
+  ],
+  [
+   "NARRADOR",
+   "Agora imagina uma peça de ferro de dezenas de quilos caindo em cima de quem está trabalhando dentro da galeria."
+  ],
+  [
+   "CENA",
+   "redonda"
+  ],
+  [
+   "NARRADOR",
+   "O círculo não tem esse problema. Ele tem a mesma largura pra qualquer lado que você meça. Não importa como você gira a tampa: ela é sempre maior que o buraco e fica presa na borda."
+  ],
+  [
+   "CENA",
+   "rolar"
+  ],
+  [
+   "NARRADOR",
+   "E tem outras vantagens. A tampa redonda encaixa de qualquer jeito, sem precisar alinhar. O trabalhador só joga em cima e pronto."
+  ],
+  [
+   "NARRADOR",
+   "E ela é pesada demais pra carregar no braço, mas dá pra rolar como uma roda, no chão, até o lugar certo."
+  ],
+  [
+   "CENA",
+   "tubo"
+  ],
+  [
+   "NARRADOR",
+   "Tem também o buraco em si. A passagem que desce até a galeria costuma ser um tubo redondo, que aguenta melhor a pressão da terra em volta, do mesmo jeito que um cano."
+  ],
+  [
+   "CENA",
+   "quadradas"
+  ],
+  [
+   "NARRADOR",
+   "Mas existem tampas quadradas por aí, sim. Normalmente são de caixas rasas, ou têm uma dobradiça, ou uma borda mais funda que segura a tampa. Ou seja: deram um jeito de ela não cair."
+  ],
+  [
+   "CENA",
+   "reuleaux"
+  ],
+  [
+   "NARRADOR",
+   "E o círculo nem é a única forma que funciona. Existe um triângulo de lados curvos, o triângulo de Reuleaux, que também tem largura igual pra qualquer lado. Ele também não cairia no buraco."
+  ],
+  [
+   "NARRADOR",
+   "Só que ele não rola direito e é mais chato de fabricar e de encaixar. Por isso o redondo ganhou."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, a próxima vez que você pisar numa tampa de bueiro: ela é redonda pra não cair na cabeça de ninguém, pra encaixar de qualquer jeito e pra poder rolar."
+  ],
+  [
+   "TELA",
+   "Que coisa da rua você quer ver explicada?"
+  ]
+ ]
+}
