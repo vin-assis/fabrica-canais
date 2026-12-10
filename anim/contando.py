@@ -142,6 +142,19 @@ def mao(base, cx, cy, n, s=1.0):
             d.ellipse((ex - 26 * s, ey - 26 * s, ex + 26 * s, ey + 26 * s), fill=pele)
 
 
+def contas(base, n):
+    """Dez bolinhas no alto; as n primeiras acendem, com o número em cima."""
+    d = ImageDraw.Draw(base)
+    for k in range(10):
+        x = 1000 + k * 88
+        cor = CORES[k % 5] if k < n else (255, 255, 255)
+        d.ellipse((x - 34, 250, x + 34, 318), fill=cor, outline=ROXO, width=6)
+    C.texto_c(base, str(n), 1000 + (n - 1) * 88, 170, 120, AMARELO, stroke=10, stroke_cor=ROXO)
+
+
+CORES = [(255, 90, 90), (255, 200, 60), (90, 200, 120), (80, 160, 255), (255, 120, 200)]
+
+
 class Clipe(PV.Clipe):
     def __init__(self, palavras):
         self.ouvidas = palavras
@@ -155,7 +168,7 @@ class Clipe(PV.Clipe):
             self.numeros.append(dict(n=n, tipo=tipo, som=som, cor=cor, t=a - 0.6))
             t = a + 0.3
         m = {}
-        m["dez"] = tp("dez?", t)
+        m["dez"] = max(tp("dez?", t), self.numeros[-1]["t"] + 2.6)
         m["amigos"] = tp("amigos", m["dez"])
         m["pula"] = tp("pula", m["amigos"])
         m["fim"] = self.pal[-1]["b"] + 0.6
@@ -193,8 +206,7 @@ class Clipe(PV.Clipe):
             if r:
                 # um dedo a cada batida, de 1 a 10
                 n = 1 + min(9, int((t - r[0]) / ((r[1] - r[0]) / 10)))
-                mao(b, 1640, 430, n, 0.8)
-                C.texto_c(b, str(n), 1640, 160, 170, AMARELO, stroke=12, stroke_cor=ROXO)
+                contas(b, n)
             if t < 4.0:
                 k = C.back_out((t - 0.3) / 0.6)
                 C.texto_c(b, "Contando até Dez", W / 2, 230, int(140 * max(0.05, k)), AMARELO, stroke=12,
@@ -217,12 +229,17 @@ class Clipe(PV.Clipe):
             x = atual
             b.alpha_composite(PV.raios(x["cor"], tuple(min(255, c + 30) for c in x["cor"]), t))
             n = x["n"]
-            s = min(1.6, 5.2 / (n + 1.6))
-            larg = W - 240
+            linhas = 1 if n <= 4 else 2
+            por = math.ceil(n / linhas)
+            s = min(1.8, 6.0 / (por + 1.4))
+            larg = W - 480
             for i in range(n):
-                px = 120 + larg * (i + 0.5) / n
+                lin, col = divmod(i, por)
+                nesta = por if lin < linhas - 1 else n - por * (linhas - 1)
+                px = 330 + larg * (col + 0.5) / nesta
+                chao = 820 if linhas == 1 else (560 + 300 * lin)
                 pulo = 40 * abs(math.sin(math.pi * ((t - D.FASE) / D.BEAT) + i * 0.6))
-                bicho(b, x["tipo"], px + 60 * s, 960 - pulo, s, t)
+                bicho(b, x["tipo"], px + 60 * s, chao - pulo, s, t)
             g = C.back_out((t - x["t"]) / 0.35)
             C.texto_c(b, str(n), 220, 200, int(230 * max(0.05, g)), AMARELO, stroke=14, stroke_cor=ROXO)
             som = C.back_out((t - x["t"] - 1.1) / 0.25)
