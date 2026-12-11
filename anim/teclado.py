@@ -77,25 +77,27 @@ def maquina(base, cx, by, s=1.0):
 
 
 def cesta(base, cx, cy, t, bate=None, enrosca=0.0):
-    """Hastes em leque; 'bate' = índice da haste que sobe; enrosca > 0 = duas hastes se cruzam no meio."""
+    """Hastes em leque saindo de um arco embaixo até o papel no alto; 'bate' = haste que sobe;
+    enrosca > 0 = as duas do meio sobem juntas e se encontram no caminho."""
     d = ImageDraw.Draw(base)
     n = 15
+    alvo = (cx, cy - 420)
+    d.rectangle((cx - 420, cy - 470, cx + 420, cy - 430), fill=(250, 250, 245), outline=(180, 180, 180), width=3)
     for k in range(n):
-        a = math.pi * (0.1 + 0.8 * k / (n - 1))
-        r0 = 420
-        x0, y0 = cx - r0 * math.cos(a), cy + r0 * math.sin(a) * 0.55
-        sobe = 0.0
+        a = math.pi * (0.08 + 0.84 * k / (n - 1))
+        x0, y0 = cx - 620 * math.cos(a), cy + 120 - 260 * math.sin(a) * 0.4
+        sobe = 0.28
         if bate is not None and k == bate:
-            sobe = abs(math.sin(t * 6))
-        if enrosca > 0 and k in (7, 8):
-            sobe = 0.75 * enrosca
-        x1 = x0 + (cx - x0) * sobe
-        y1 = y0 + (cy - 300 - y0) * sobe
-        d.line((x0, y0, x1, y1), fill=(90, 90, 98), width=12)
-        d.rectangle((x1 - 14, y1 - 14, x1 + 14, y1 + 14), fill=(40, 40, 46))
-    d.rectangle((cx - 360, cy - 360, cx + 360, cy - 330), fill=(250, 250, 245))
+            sobe = 0.28 + 0.72 * abs(math.sin(t * 5))
+        if enrosca > 0 and k in (6, 8):
+            sobe = 0.28 + 0.5 * enrosca
+        x1 = x0 + (alvo[0] - x0) * sobe
+        y1 = y0 + (alvo[1] - y0) * sobe
+        d.line((x0, y0, x1, y1), fill=(110, 110, 120), width=14)
+        d.rounded_rectangle((x1 - 20, y1 - 20, x1 + 20, y1 + 20), 6, fill=(40, 40, 46))
     if enrosca >= 1:
-        C.texto_c(base, "TRAVOU!", cx, cy - 470, 110, VERM)
+        d.ellipse((cx - 70, cy - 330, cx + 70, cy - 190), outline=VERM, width=10)
+        C.texto_c(base, "TRAVOU!", cx, cy - 560, 110, VERM)
 
 
 def telegrafo(base, cx, by, t):
@@ -168,10 +170,10 @@ class Video(J.Video):
         a4 = self.lt(4, t)
         base = Image.new("RGBA", (W, H), FUNDO + (255,))
         if a4 < 0:
-            cesta(base, W / 2, 720, t, bate=int(tl / 0.6) % 15)
+            cesta(base, W / 2, 760, t, bate=int(tl / 0.6) % 15)
             placa(base, "CADA TECLA EMPURRA UMA HASTE", W / 2, 60, 48)
         else:
-            cesta(base, W / 2, 720, t, enrosca=C.clamp((a4 - 1.5) / 1.0))
+            cesta(base, W / 2, 760, t, enrosca=C.clamp((a4 - 1.5) / 1.0))
             placa(base, "DUAS VIZINHAS AO MESMO TEMPO", W / 2, 60, 48)
         return base
 
@@ -211,9 +213,9 @@ class Video(J.Video):
             maquina(base, W / 2, 980, 1.3)
         else:
             placa(base, "CURSO DE DATILOGRAFIA", W / 2, 60, 52)
-            for i in range(3):
+            for i in range(2):
                 for j in range(4):
-                    maquina(base, 300 + j * 440, 560 + i * 260, 0.35)
+                    maquina(base, 300 + j * 440, 520 + i * 330, 0.45)
         return base
 
     def c_padrao(self, t, tl):
