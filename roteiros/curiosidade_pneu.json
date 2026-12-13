@@ -1,0 +1,96 @@
+{
+ "titulo": "Por que o pneu é preto?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Todo pneu de carro é preto. Mas a borracha natural, a que sai da seringueira, é quase branca. Então de onde vem esse preto?"
+  ],
+  [
+   "NARRADOR",
+   "E mais curioso: os primeiros pneus de carro eram claros, quase brancos."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "seringueira"
+  ],
+  [
+   "NARRADOR",
+   "A borracha começa como um líquido branco, o látex, que escorre do tronco da seringueira quando a casca é cortada. Seca, ela vira uma massa clara e elástica."
+  ],
+  [
+   "NARRADOR",
+   "Só que a borracha pura é mole demais pra virar pneu. Ela gasta rápido, esquenta e racha no sol."
+  ],
+  [
+   "CENA",
+   "antigos"
+  ],
+  [
+   "NARRADOR",
+   "Nos primeiros carros, os fabricantes misturavam um pó branco na borracha pra deixar ela mais firme. Por isso os pneus eram claros. E duravam pouco: rodavam bem menos do que um pneu de hoje."
+  ],
+  [
+   "CENA",
+   "negro"
+  ],
+  [
+   "NARRADOR",
+   "No começo do século vinte, descobriram que um outro pó funcionava muito melhor: o negro de fumo. É uma fuligem finíssima, feita queimando óleo com pouco ar. Praticamente carbono puro."
+  ],
+  [
+   "CENA",
+   "reforco"
+  ],
+  [
+   "NARRADOR",
+   "Os grãozinhos de negro de fumo se agarram nas cadeias da borracha, como se costurassem tudo por dentro. O pneu fica muito mais resistente ao desgaste e aguenta rodar muito mais."
+  ],
+  [
+   "CENA",
+   "sol"
+  ],
+  [
+   "NARRADOR",
+   "E tem um bônus: o preto absorve a luz ultravioleta do sol, que é o que racha a borracha. Ele funciona como um protetor solar pro pneu."
+  ],
+  [
+   "CENA",
+   "calor"
+  ],
+  [
+   "NARRADOR",
+   "O negro de fumo também ajuda a tirar o calor de dentro do pneu. E um pneu que esquenta menos dura mais."
+  ],
+  [
+   "CENA",
+   "faixa"
+  ],
+  [
+   "NARRADOR",
+   "Aquelas faixas brancas que alguns carros antigos têm na lateral do pneu viraram só enfeite. A parte que encosta no chão continuou preta."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, o pneu é preto porque a fuligem deixa a borracha mais forte, protege do sol e ajuda a esfriar. A cor é só consequência."
+  ],
+  [
+   "TELA",
+   "Que coisa do carro você quer ver explicada?"
+  ]
+ ]
+}

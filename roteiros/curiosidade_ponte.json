@@ -1,0 +1,84 @@
+{
+ "titulo": "Por que a ponte Rio-Niterói balançava?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "A Ponte Rio-Niterói tem treze quilômetros em cima do mar. E durante anos, em dia de vento forte, o pedaço mais alto dela balançava pra cima e pra baixo."
+  ],
+  [
+   "NARRADOR",
+   "Não era defeito de construção. Era o vento brincando com a ponte. E a solução foi inventada aqui no Brasil."
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "vao"
+  ],
+  [
+   "NARRADOR",
+   "A ponte foi inaugurada em mil novecentos e setenta e quatro. No meio da baía, ela tem um trecho especial, o vão central: trezentos metros de viga de aço sem nenhum pilar embaixo, a setenta e dois metros de altura, pra deixar os navios passarem."
+  ],
+  [
+   "CENA",
+   "vortices"
+  ],
+  [
+   "NARRADOR",
+   "Quando o vento bate numa viga desse tamanho, ele não passa liso. Atrás da viga se formam redemoinhos, um de cada lado, alternando: um em cima, outro embaixo, um em cima, outro embaixo."
+  ],
+  [
+   "NARRADOR",
+   "Cada redemoinho dá um empurrãozinho na ponte. E quando o ritmo dos empurrões combina com o jeito natural da ponte balançar, o balanço vai crescendo."
+  ],
+  [
+   "CENA",
+   "balanco"
+  ],
+  [
+   "NARRADOR",
+   "É como empurrar alguém num balanço: se você empurra na hora certa, mesmo de leve, ele vai cada vez mais alto. Na ponte, a viga chegava a subir e descer bastante."
+  ],
+  [
+   "CENA",
+   "atenuador"
+  ],
+  [
+   "NARRADOR",
+   "Em dois mil e quatro, pesquisadores da COPPE, da UFRJ, instalaram dentro das caixas de aço do vão central um sistema chamado atenuador dinâmico sincronizado: trinta e dois conjuntos de molas e pesos de aço."
+  ],
+  [
+   "NARRADOR",
+   "Quando a ponte sobe, os pesos ficam pra trás. Quando ela desce, eles sobem. Eles balançam sempre ao contrário da ponte e vão roubando a energia do balanço."
+  ],
+  [
+   "CENA",
+   "resultado"
+  ],
+  [
+   "NARRADOR",
+   "Resultado: em dias de vento forte, a oscilação caiu cerca de noventa por cento. E quem atravessa de carro nem percebe que tem um monte de peso se mexendo embaixo dos pneus."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, a ponte balançava porque o vento formava redemoinhos no ritmo certo. E hoje ela fica firme graças a pesos que balançam no lugar dela."
+  ],
+  [
+   "TELA",
+   "Que obra famosa você quer ver explicada?"
+  ]
+ ]
+}
