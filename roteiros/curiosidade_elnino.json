@@ -1,0 +1,84 @@
+{
+ "titulo": "O que é o El Niño?",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "Há muito tempo, pescadores do Peru perceberam que, em alguns anos, perto do Natal, o mar ficava mais quente e os peixes sumiam. Chamaram isso de El Niño, o Menino Jesus. E neste verão ele está forte como poucas vezes se viu."
+  ],
+  [
+   "NARRADOR",
+   "Mas como o mar esquentando do outro lado do continente muda a chuva aqui no Brasil?"
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "normal"
+  ],
+  [
+   "NARRADOR",
+   "Normalmente, os ventos do Pacífico sopram da América do Sul em direção à Ásia. Eles empurram a água quente da superfície pra lá. No lugar dela, perto da costa do Peru, sobe água fria do fundo."
+  ],
+  [
+   "CENA",
+   "fraco"
+  ],
+  [
+   "NARRADOR",
+   "No El Niño, esses ventos perdem força. A água quente volta e se espalha pelo Pacífico até perto da América do Sul. Neste ano, as previsões indicam que ela pode passar de dois graus acima do normal."
+  ],
+  [
+   "CENA",
+   "nuvens"
+  ],
+  [
+   "NARRADOR",
+   "Onde o mar está quente, o ar sobe, forma nuvem e chove. Então a chuva muda de lugar. E isso mexe com os ventos da atmosfera no mundo inteiro, como uma pedra jogada num lago."
+  ],
+  [
+   "CENA",
+   "brasil"
+  ],
+  [
+   "NARRADOR",
+   "No Brasil, o efeito costuma ser este: mais chuva no Sul, menos chuva no Norte e no Nordeste, e calor acima da média em quase todo o país. É o que o INPE e o Inmet preveem pra este verão."
+  ],
+  [
+   "CENA",
+   "forte"
+  ],
+  [
+   "NARRADOR",
+   "E este El Niño é muito forte. A previsão é que ele chegue ao pico entre o fim de dezembro e janeiro. Algumas projeções dizem que ele pode ser o mais forte desde mil novecentos e cinquenta, quando começaram as medições."
+  ],
+  [
+   "CENA",
+   "lanina"
+  ],
+  [
+   "NARRADOR",
+   "Quando acontece o contrário, com os ventos mais fortes e o Pacífico mais frio, o nome é La Niña, a menina."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então, o El Niño é o Pacífico esquentando porque o vento enfraqueceu. A chuva muda de lugar, e o clima do mundo inteiro sente. Inclusive o seu verão."
+  ],
+  [
+   "TELA",
+   "Que fenômeno do clima você quer ver explicado?"
+  ]
+ ]
+}
