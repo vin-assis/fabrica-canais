@@ -61,9 +61,7 @@ def _gera(texto, voz, estilo):
     key = os.environ["GEMINI_API_KEY"]
     body = {
         "contents": [{"parts": [{"text":
-            # dez/2026: o modelo passou a ler as notas de direção em voz alta; agora vai só uma
-            # instrução curta terminada em dois-pontos, e o estilo fica no tom da frase
-            f"{estilo.split('.')[0]}, leia com naturalidade: {texto}"}]}],
+                        texto}]}],   # só o texto: o modelo de dez/2026 lê em voz alta qualquer instrução
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"languageCode": "pt-BR", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}},
