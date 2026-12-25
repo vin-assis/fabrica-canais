@@ -28,7 +28,7 @@ RATE = 24000
 PAUSA = 0.35  # segundos entre falas
 
 ESTILO = {
-    "NARRADOR": "Fale em português do Brasil, sotaque paulista neutro. Narrador de canal de curiosidades: voz adulta, "
+    "NARRADOR": "Em português do Brasil, com voz calorosa e curiosa de narrador. Narrador de canal de curiosidades: voz adulta, "
                 "calorosa e curiosa, ritmo de conversa, como quem conta uma descoberta para um amigo. Sem tom de locutor de rádio.",
     "LEO": "Fale em português do Brasil, sotaque paulista neutro. Voz de um rapaz de 22 anos, "
            "animado, impulsivo, meio atrapalhado, com timing de comédia.",
@@ -61,11 +61,9 @@ def _gera(texto, voz, estilo):
     key = os.environ["GEMINI_API_KEY"]
     body = {
         "contents": [{"parts": [{"text":
-            "### NOTAS DE DIREÇÃO (não ler em voz alta)\n"
-            "Idioma: português do Brasil (pt-BR), com pronúncia brasileira nativa. Nunca em inglês.\n"
-            f"{estilo}\n\n"
-            "### TRANSCRIÇÃO (ler só isto, exatamente como está)\n"
-            f"{texto}"}]}],
+            # dez/2026: o modelo passou a ler as notas de direção em voz alta; agora vai só uma
+            # instrução curta terminada em dois-pontos, e o estilo fica no tom da frase
+            f"{estilo.split('.')[0]}, leia com naturalidade: {texto}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"languageCode": "pt-BR", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}},
