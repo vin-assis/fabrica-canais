@@ -1,0 +1,80 @@
+{
+ "titulo": "Por que a Marginal Tietê para sem semáforo",
+ "vozes": {
+  "NARRADOR": "Charon"
+ },
+ "falas": [
+  [
+   "CENA",
+   "gancho"
+  ],
+  [
+   "NARRADOR",
+   "A Marginal Tietê não tem semáforo. Não tem lombada. Não tem faixa de pedestre. E mesmo assim, todo dia, ela para."
+  ],
+  [
+   "NARRADOR",
+   "Por ali passam cerca de um milhão e duzentos mil veículos por dia. Então o que trava tanto carro, se não tem nada no caminho?"
+  ],
+  [
+   "CENA",
+   "titulo"
+  ],
+  [
+   "CENA",
+   "faixa"
+  ],
+  [
+   "NARRADOR",
+   "Primeiro: cada faixa tem um limite. Ela aguenta perto de dois mil carros por hora. Até aí, todo mundo anda. Passou disso, os carros ficam colados, e a velocidade despenca de uma vez."
+  ],
+  [
+   "CENA",
+   "fantasma"
+  ],
+  [
+   "NARRADOR",
+   "Segundo: o congestionamento fantasma. Um motorista freia de leve. O de trás freia um pouco mais forte, e o de trás dele mais ainda. Essa onda de freada anda pra trás pela pista, mesmo sem nenhum obstáculo."
+  ],
+  [
+   "NARRADOR",
+   "Em dois mil e oito, pesquisadores no Japão colocaram vinte e dois carros numa pista circular e pediram que todos andassem na mesma velocidade. Em poucos minutos, sem acidente e sem semáforo, apareceu um engarrafamento."
+  ],
+  [
+   "CENA",
+   "entradas"
+  ],
+  [
+   "NARRADOR",
+   "Terceiro: as entradas e saídas. A Marginal tem ponte e acesso a cada pouco. Quem entra precisa atravessar as faixas, quem sai também, e cada troca de faixa é uma freada."
+  ],
+  [
+   "CENA",
+   "rodovias"
+  ],
+  [
+   "NARRADOR",
+   "Quarto: ela é o ponto de encontro das rodovias. Anhanguera, Bandeirantes, Castello Branco, Dutra, Ayrton Senna e Fernão Dias chegam todas nela. Muito caminhão que só quer atravessar a cidade passa por ali."
+  ],
+  [
+   "CENA",
+   "induzida"
+  ],
+  [
+   "NARRADOR",
+   "E por que não basta alargar? Quando o Rodoanel tirou caminhões das Marginais, o espaço que sobrou foi ocupado por mais carros. Os engenheiros chamam isso de demanda induzida: se a via fica mais rápida, mais gente decide usar."
+  ],
+  [
+   "CENA",
+   "final"
+  ],
+  [
+   "NARRADOR",
+   "Então a Marginal para porque recebe mais carro do que as faixas aguentam, e qualquer freada vira uma onda. O que trava a pista não é um obstáculo. São os próprios carros."
+  ],
+  [
+   "TELA",
+   "Qual via da sua cidade é a pior?"
+  ]
+ ]
+}
